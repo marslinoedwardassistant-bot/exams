@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find It, Fix It, Learn It · Friends · Week 1</title>
+<style>
+:root{--ink:#14181c;--teal:#0d5c63;--soft:#f2f5f6;--line:#c8d2d6;--bad:#9b2226;--good:#0b6b3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Serif",Georgia,serif;color:var(--ink);background:#fff;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header.top{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;font-family:system-ui,"Noto Sans",sans-serif}
+header.top .in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.top b{font-size:15px}
+.score{font-size:15px;font-weight:700}
+.btn{font:600 13px system-ui,sans-serif;border:0;border-radius:4px;padding:7px 12px;cursor:pointer;background:var(--teal);color:#fff}
+.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+header.top .btn{background:#fff;color:var(--teal)}
+h1{font-family:system-ui,sans-serif;font-size:30px;margin:26px 0 2px}
+.kick{font:700 11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-top:22px}
+.ar{font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;direction:rtl;unicode-bidi:isolate}
+.sec{margin:34px 0 8px;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:5px}
+.sec .num{font:700 13px system-ui;background:var(--teal);color:#fff;border-radius:3px;padding:2px 8px}
+.sec h2{font:700 18px system-ui,sans-serif;margin:0;flex:1}
+.sec .pts{font:13px system-ui;color:#4a545b}
+.hint{font:14px system-ui,sans-serif;color:#2c343a;margin:4px 0 10px}
+details.cardwrap{border:1px solid var(--teal);margin:14px 0}
+details.cardwrap>summary{background:var(--teal);color:#fff;font:700 14px system-ui;padding:8px 12px;cursor:pointer}
+.card{padding:8px 12px 4px}
+.card .card-h{display:none}
+.rcard{display:flex;gap:8px;margin-bottom:9px;font-size:14px}
+.rcard .r{font:700 11px system-ui;color:var(--teal);border:1px solid var(--teal);border-radius:3px;padding:1px 5px;height:19px;flex:none}
+.rcard .txt{flex:1}
+.bad{color:var(--bad);font-style:italic}.good{color:var(--good);font-style:italic}.eg{font-style:italic;color:#3f4a51}
+.rar{display:block;border-top:1px dashed var(--line);margin-top:4px;padding-top:4px;color:#0d4a50;text-align:right;font-size:14px}
+.exr{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:3px;direction:ltr}
+.ex{direction:ltr;unicode-bidi:isolate;font-style:italic;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:0 5px;white-space:nowrap}
+.ar2{font-family:"Noto Sans Arabic",sans-serif;font-style:normal}
+.reading{border:1px solid #b9c4c9;background:#fbfcfc;padding:10px 14px;font-size:16px}
+.reading p{margin:0 0 8px}
+.q{margin:14px 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-size:15px}
+.q.ok{border-color:var(--good);background:#f1faf4}.q.no{border-color:var(--bad);background:#fdf3f3}
+.q .n{font:700 13px system-ui;color:var(--teal);margin-right:6px}
+input[type=text],textarea,select{font:15px system-ui,sans-serif;border:1px solid #8a959b;border-radius:4px;padding:6px 8px;max-width:100%}
+input[type=text]{width:100%;margin-top:6px}
+textarea{width:100%;min-height:64px;margin-top:6px}
+select{margin-top:6px}
+.opts label{display:inline-block;margin:6px 14px 0 0;font-family:system-ui;font-size:15px}
+.fb{font:14px system-ui,sans-serif;margin-top:8px;display:none}
+.q.ok .fb,.q.no .fb,.q.done .fb{display:block}
+.fb .a{color:var(--good);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.self{font:14px system-ui;margin-top:6px;display:none}
+.q.ok .self,.q.no .self,.q.done .self{display:block}
+.story li{margin:6px 0}
+.bar{margin-top:12px;display:flex;gap:10px;align-items:center;font-family:system-ui;font-size:14px}
+.sum td,.sum th{border:1px solid var(--line);padding:6px 10px;font:14px system-ui}
+.sum{border-collapse:collapse;width:100%;margin-top:10px}
+.final{display:none;margin-top:14px;padding:14px;background:var(--soft);border-left:4px solid var(--teal);font:15px system-ui}
+@media print{header.top .btn{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><b>Find It, Fix It, Learn It · Week 1</b><span class="score">Score: <span id="total">0</span> / 85</span><button class="btn" onclick="resetAll()">Start over</button></div></header>
+<div class="wrap">
+<div class="kick">Friends · Season 1 · built from your own writing</div>
+<h1>Find It, Fix It, Learn It</h1>
+<p class="ar" style="color:var(--teal);margin:0">اختبار بيعلّمك — الأسبوع الأول</p>
+<p class="hint">Do one part at a time. Press <b>Check</b> at the end of each part: it marks what it can, shows the rule, and you mark the parts that need a human eye (reasons and your own sentences). Keep the rule card open. Part F is done with the card closed.</p>
+
+<details class="cardwrap" id="cardwrap" open><summary>Rule card · <span class="ar">كارت القواعد</span> (click to close)</summary>
+<div class="card">
+  <div class="card-h"><span>Rule card &middot; <span class="ar" style="display:inline">كارت القواعد</span></span><span>keep this open while you work</span></div>
+  <div class="card-body">
+    <div class="rcard"><span class="r">R1</span><span class="txt"><b>One verb slot, one tense.</b> Never two verbs in the same place, and never mix present and past inside a past story. <span class="bad">it's look like</span> &rarr; <span class="good">it looks like</span> · <span class="bad">was appears</span> &rarr; <span class="good">appeared</span> · <span class="bad">If you will call him</span> &rarr; <span class="good">If you call him</span>. And keep a list in one tense: <span class="bad">they hit and tortures him</span> &rarr; <span class="good">they hit him and tortured him</span>.<div class="ar rar">فعل واحد بس في المكان الواحد، وزمن واحد في الحكاية. ماينفعش فعلين ورا بعض، ولا تخلط المضارع بالماضي في قصة حصلت. وفي أي قائمة خلّي كل الأفعال في نفس الزمن. الأمثلة:</div><div class="exr" dir="ltr"><span class="ex" dir="ltr">it looks like ✗ it's look like</span><span class="ex" dir="ltr">appeared ✗ was appears</span><span class="ex" dir="ltr">they hit him and tortured him</span></div></span></div>
+    <div class="rcard"><span class="r">R2</span><span class="txt"><b>Past simple = finished, one after another. Past continuous = the background, or the longer action that gets interrupted.</b> <span class="eg">They <b>were sitting</b> in the station when two werewolves <b>attacked</b> them.</span><div class="ar rar">الماضي البسيط للحاجات اللي خلصت ورا بعض. الماضي المستمر للخلفية، أو للحدث الأطول اللي حاجة قطعته. مثال:</div><div class="exr" dir="ltr"><span class="ex" dir="ltr">They were sitting in the station when two werewolves attacked them.</span></div></span></div>
+    <div class="rcard"><span class="r">R3</span><span class="txt"><b>Passive = was / were + 3rd form (+ by).</b> Use it when the action matters more than the person. <span class="eg">The bodies <b>were hidden</b>. The book <b>was written</b> in 1404. Derek <b>was being attacked</b> when Chris arrived.</span> If the person is doing the action, do not use the passive: <span class="bad">they were surrendered themselves</span> &rarr; <span class="good">they surrendered</span>.<div class="ar rar">المبني للمجهول بيتكوّن من فعل الكينونة في الماضي زائد التصريف التالت، وممكن نذكر الفاعل في الآخر. بنستخدمه لما الحدث أهم من اللي عمله. ولو الفاعل هو اللي عمل الفعل بنفسه، ماينفعش مبني للمجهول. الأمثلة:</div><div class="exr" dir="ltr"><span class="ex" dir="ltr">The book was written in 1404.</span><span class="ex" dir="ltr">they surrendered ✗ they were surrendered</span></div></span></div>
+    <div class="rcard"><span class="r">R4</span><span class="txt"><b>The 3rd form is not the past simple.</b> fall / fell / <b>fallen</b> · write / wrote / <b>written</b> · hide / hid / <b>hidden</b> · shoot / shot / <b>shot</b> · catch / caught / <b>caught</b> · teach / taught / <b>taught</b> · think / thought / <b>thought</b> · get / got / <b>got</b>.<div class="ar rar">التصريف التالت مش هو الماضي البسيط. وفي أفعال شكلها واحد في التلات تصريفات. الأمثلة:</div><div class="exr" dir="ltr"><span class="ex" dir="ltr">fall - fell - fallen</span><span class="ex" dir="ltr">write - wrote - written</span><span class="ex" dir="ltr">hide - hid - hidden</span><span class="ex" dir="ltr">shoot - shot - shot</span></div></span></div>
+    <div class="rcard"><span class="r">R5</span><span class="txt"><b>After did / didn't / Who...? use the base verb, not the past.</b> <span class="bad">Who's wrote the book?</span> &rarr; <span class="good">Who wrote the book?</span> · <span class="bad">They don't found answers</span> &rarr; <span class="good">They didn't find answers</span>.<div class="ar rar">بعد أدوات النفي والسؤال في الماضي، وبعد كلمة السؤال لما تكون هي الفاعل، بنستخدم الفعل العادي من غير ماضي. الأمثلة:</div><div class="exr" dir="ltr"><span class="ex" dir="ltr">Who wrote the book?</span><span class="ex" dir="ltr">They didn't find answers.</span></div></span></div>
+    <div class="rcard"><span class="r">R6</span><span class="txt"><b>Agreement and plurals.</b> <span class="eg">there <b>were</b> a lot of plants · a lot of opinions <b>appeared</b> · the bodies <b>were</b> hidden</span> (not <span class="bad">the bodies it was</span>) · <span class="bad">every creatures</span> &rarr; <span class="good">every creature</span> · <span class="bad">werewolfs, womans, this machines</span> &rarr; <span class="good">werewolves, women, these machines</span>.<div class="ar rar">التطابق والجمع: فعل الجمع مع الجمع، وبعد كلمة "كل" بنستخدم مفرد، والجمع الشاذ لازم يتحفظ. وماينفعش نكرر الفاعل في الجملة. الأمثلة:</div><div class="exr" dir="ltr"><span class="ex" dir="ltr">the bodies were hidden ✗ the bodies it was</span><span class="ex" dir="ltr">every creature ✗ every creatures</span><span class="ex" dir="ltr">werewolves, women, these machines</span></div></span></div>
+    <div class="rcard"><span class="r">R7</span><span class="txt"><b>Prepositions to learn by heart.</b> scared <b>of</b> · revenge <b>on</b> · sold <b>to</b> · written <b>in</b> a language · tortured <b>with</b> electricity · attacked <b>by</b> · connected <b>to</b> · contact somebody (<b>no</b> "with").<div class="ar rar">حروف الجر بتتحفظ مع الكلمة نفسها، وفي فعل واحد من غير حرف جر. الأمثلة:</div><div class="exr" dir="ltr"><span class="ex" dir="ltr">scared of</span><span class="ex" dir="ltr">revenge on</span><span class="ex" dir="ltr">sold to</span><span class="ex" dir="ltr">written in</span><span class="ex" dir="ltr">tortured with</span><span class="ex" dir="ltr">attacked by</span><span class="ex" dir="ltr">connected to</span><span class="ex" dir="ltr">contact somebody</span></div></span></div>
+    <div class="rcard"><span class="r">R8</span><span class="txt"><b>A thing is "it", never "she" or "her".</b> The book, the manuscript, the text: <span class="bad">her text, on her, made her</span> &rarr; <span class="good">its text, on it, made it</span>.<div class="ar rar">الحاجات (الكتاب، المخطوطة، النص) بنستخدم لها ضمير الأشياء، مش ضمير المؤنث ولا المذكر. مثال:</div><div class="exr" dir="ltr"><span class="ex" dir="ltr">its text, on it ✗ her text, on her</span></div></span></div>
+    <div class="rcard"><span class="r">R9</span><span class="txt"><b>Word pairs that look the same.</b> solve (verb) / <b>solution</b> (noun) · learn (she learns) / <b>teach</b> (the teacher teaches) · lead (the metal) / bullet (what a gun shoots) · spell (a magic spell) / mascot · dealer (a person) / sales · <b>message</b> / massage.<div class="ar rar">كلمات شكلها قريب ومعناها مختلف، لازم نفرّق بينها:</div><div class="exr" dir="ltr"><span class="ex" dir="ltr"><span dir="ltr">solve</span> = <span dir="rtl" class="ar2">يحل</span></span><span class="ex" dir="ltr"><span dir="ltr">solution</span> = <span dir="rtl" class="ar2">حل</span></span><span class="ex" dir="ltr"><span dir="ltr">learn</span> = <span dir="rtl" class="ar2">يتعلّم</span></span><span class="ex" dir="ltr"><span dir="ltr">teach</span> = <span dir="rtl" class="ar2">يعلّم</span></span><span class="ex" dir="ltr"><span dir="ltr">lead</span> = <span dir="rtl" class="ar2">رصاص (معدن)</span></span><span class="ex" dir="ltr"><span dir="ltr">bullet</span> = <span dir="rtl" class="ar2">الرصاصة</span></span><span class="ex" dir="ltr"><span dir="ltr">dealer</span> = <span dir="rtl" class="ar2">تاجر</span></span><span class="ex" dir="ltr"><span dir="ltr">sales</span> = <span dir="rtl" class="ar2">مبيعات</span></span><span class="ex" dir="ltr"><span dir="ltr">message</span> = <span dir="rtl" class="ar2">رسالة</span></span><span class="ex" dir="ltr"><span dir="ltr">massage</span> = <span dir="rtl" class="ar2">مساج</span></span></div></span></div>
+  </div>
+</div>
+
+
+
+</details>
+
+<div id="app"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const norm=t=>(t||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"“”]/g,' ').replace(/\s+/g,' ').trim();
+const has=(v,...opts)=>{v=' '+norm(v)+' ';return opts.some(o=>v.includes(' '+norm(o)+' '))};
+const RULES=['R1','R2','R3','R4','R5','R6','R7','R8','R9'];
+const ruleSel=id=>`<select id="${id}"><option value="">rule?</option>${RULES.map(r=>`<option>${r}</option>`).join('')}</select>`;
+const state=JSON.parse(localStorage.getItem('fiflw1')||'{}');
+const scores={A:0,B:0,C:0,D:0,E:0,F:0};
+const MAX={A:14,B:24,C:20,D:12,E:10,F:5};
+function save(){localStorage.setItem('fiflw1',JSON.stringify(state))}
+function upd(){const t=Object.values(scores).reduce((a,b)=>a+b,0);$('#total').textContent=t;}
+function resetAll(){if(confirm('Delete all your answers?')){localStorage.removeItem('fiflw1');location.reload()}}
+function mark(el,ok){el.classList.remove('ok','no','done');el.classList.add(ok===null?'done':ok?'ok':'no')}
+function sec(letter,title,pts,hint){return `<div class="sec"><span class="num">${letter}</span><h2>${title}</h2><span class="pts">${pts}</span></div><p class="hint">${hint}</p>`}
+let html='';
+
+/* ---------- A ---------- */
+html+=sec('A','Reading: what changed this month','14 points','Read the text twice: once fast, once slowly. Every answer is inside the text.');
+html+=`<div class="reading">
+  <p>Three months ago I started watching <i>Teen Wolf</i> with English subtitles. Every day I watched three episodes, and then I wrote a short summary of them. My teacher read the summary and we corrected the mistakes together. That routine worked well: my writing became faster, and I learned a lot of new words.</p>
+  <p>Last week we finished the last season, so we changed the plan. Now I am watching <i>Friends</i>. The episodes are shorter, about twenty minutes, and the language is easier. The show was made in the 1990s, but the situations are still funny: a new job, a bad date, a friend who never pays for coffee.</p>
+  <p>While I was watching the last episode, I noticed something: I understood almost everything without the subtitles. I still write, but only five sentences about each episode. My teacher also chose a new exercise: one test every week, and the test is built from my own mistakes. He says my mistakes are the best material for the next lesson.</p>
+</div>`;
+const A=[
+ {t:'She watched Teen Wolf without subtitles.',type:'tf',ans:false,fix:['subtitles'],model:'False. She watched Teen Wolf <b>with English subtitles</b>.'},
+ {t:'The Friends episodes are longer than the Teen Wolf episodes.',type:'tf',ans:false,fix:['shorter'],model:'False. The Friends episodes are <b>shorter</b>, about twenty minutes.'},
+ {t:'Why did they change the plan?',type:'txt',re:v=>has(v,'finished','finish','last season','the end','ended'),model:'Because they finished the last season of Teen Wolf.'},
+ {t:'How many sentences does she write about each Friends episode now?',type:'txt',re:v=>/\b(five|5)\b/.test(norm(v)),model:'Five sentences.'},
+ {t:'Find one word in the text that means a thing you do regularly, in the same way every time.',type:'txt',re:v=>norm(v)==='routine',model:'routine',pts:2},
+ {t:'Copy one sentence from the text that is in the passive.',type:'txt',re:v=>/show was made in the 1990s|test is built from my own mistakes/.test(norm(v)),model:'"The show was made in the 1990s." or "the test is built from my own mistakes."'},
+ {t:'What does her teacher say about her mistakes?',type:'txt',re:v=>has(v,'best material')||/best material|next lesson/.test(norm(v)),model:'He says her mistakes are the best material for the next lesson.'},
+];
+A.forEach((q,i)=>{
+ const id='A'+i;
+ let inner=`<span class="n">${i+1}.</span>${q.t}`;
+ if(q.type==='tf'){inner+=`<div class="opts"><label><input type="radio" name="${id}" value="t"> True</label><label><input type="radio" name="${id}" value="f"> False</label></div><input type="text" id="${id}c" placeholder="If false, correct it (write the right words)">`}
+ else inner+=`<input type="text" id="${id}">`;
+ inner+=`<div class="fb" id="${id}fb"></div>`;
+ html+=`<div class="q" id="q${id}">${inner}</div>`;
+});
+html+=`<div class="bar"><button class="btn" onclick="checkA()">Check part A</button><span id="sA"></span></div>`;
+
+/* ---------- B ---------- */
+const BS=[
+ ['Last week I started watching Friends again from the first season.',null],
+ ['In the first episode, Rachel arrives at Central Perk in a wedding dress.',null],
+ ['Monica was cooking in her apartment when Rachel walked in and started to cry.',null],
+ ['All the friends was sitting on the orange sofa when Phoebe started to sing.',['were sitting'],'R6','Plural subject, so <i>were</i>.'],
+ ['Chandler was scared from the song and made a joke about it.',['scared of'],'R7','Fixed pair: scared <b>of</b> something.'],
+ ['Joey wanted to eat every sandwiches in the coffee shop.',['every sandwich','all the sandwiches'],'R6','<i>Every</i> takes one thing: every sandwich.'],
+ ['Ross tried to find a solve for his problem with Rachel.',['a solution','solution'],'R9','Solve is the verb; after <i>a</i> you need the noun.'],
+ ['He felt into a trap when he told her the truth.',['fell into'],'R4','fall / fell / fallen. Felt is from feel.'],
+ ['The truth it was hidden for a long time.',['the truth was hidden'],'R6','Two subjects in one sentence. Pick one.'],
+ ["His friends don't found out until the last episode.",["didn't find","did not find"],'R5','Past negative = didn\'t + base verb.'],
+ ['Phoebe tried to learn Joey a new song.',['teach joey'],'R9','The teacher teaches; the student learns.'],
+ ['Rachel tried to contact with her old friends from high school.',['contact her'],'R7','Contact takes no preposition.'],
+ ['Monica told her: "If you will call him, he will come back."',['if you call him'],'R1','After <i>if</i>, use the present, not will.'],
+ ["At the end of the first season, Ross's son was naming Ben.",['was named ben','was named'],'R3','The son received the name: passive, was + 3rd form (named).'],
+ ['Chandler wanted to take revenge from Joey for the joke.',['revenge on'],'R7','Fixed pair: take revenge <b>on</b> somebody.'],
+];
+html+=sec('B','Find the twelve mistakes','24 points','This story has twelve mistakes, all of them yours. Three sentences are already correct. For a mistake: write the corrected words and choose the rule. For a correct sentence: tick the box.');
+html+='<ol class="story" style="padding:0;list-style:none">';
+BS.forEach((s,i)=>{
+ html+=`<li class="q" id="qB${i}"><span class="n">${i+1}.</span>${s[0]}
+ <div class="row"><input type="text" id="B${i}c" placeholder="correct words (leave empty if the sentence is correct)"><div style="flex:0 0 130px">${ruleSel('B'+i+'r')}</div></div>
+ <label style="font:14px system-ui;display:block;margin-top:6px"><input type="checkbox" id="B${i}ok"> This sentence is already correct</label>
+ <div class="fb" id="B${i}fb"></div></li>`});
+html+='</ol>';
+html+=`<div class="bar"><button class="btn" onclick="checkB()">Check part B</button><span id="sB"></span></div>`;
+
+/* ---------- C ---------- */
+const C=[
+ ['While Monica ___ dinner, Rachel arrived.',['cooked','was cooking','was cooked'],1,'R2','The longer action in the background; <i>arrived</i> interrupts it.'],
+ ['Joey ___ by a big dog in the street.',['attacked','was attacking','was attacked'],2,'R3','The dog did it to him, so passive. <i>Was attacking</i> would mean Joey attacked the dog.'],
+ ['The truth ___ for a long time.',['was hidden','were hidden','was hid'],0,'R3','The truth is singular, and <i>hidden</i> is the 3rd form, not <i>hid</i>.'],
+ ['___ the first episode?',['Who wrote','Who\'s wrote','Who did wrote'],0,'R5','When <i>who</i> is the subject there is no auxiliary.'],
+ ['They ___ any answers.',["don't found","didn't found","didn't find"],2,'R5','After <i>didn\'t</i>, the base verb.'],
+ ['The song was written ___ Phoebe.',['by','with','in'],0,'R7','The person who did the action: written <b>by</b> Phoebe.'],
+ ['No one could understand ___ words.',['her','its',"it's"],1,'R8','A song is a thing. <i>It\'s</i> = it is.'],
+ ['Phoebe tried to ___ Joey how to play.',['learn','teach','study'],1,'R9','Phoebe knows; Joey learns.'],
+ ['He sent a ___ to his old friend.',['massage','message','messag'],1,'R9','A message is sent; a massage is for your back.'],
+ ['My uncle is a car ___; he sells old cars.',['sales','dealer','shop'],1,'R9','A person who sells: a car dealer.'],
+];
+html+=sec('C','Choose, then say why','20 points','Pick a, b or c and write the reason in your own words. The reason is marked by you: after checking, read the answer and tick the box if your reason matched.');
+C.forEach((c,i)=>{
+ html+=`<div class="q" id="qC${i}"><span class="n">${i+1}.</span>${c[0].replace('___','<b>_____</b>')}
+ <div class="opts">${c[1].map((o,j)=>`<label><input type="radio" name="C${i}" value="${j}"> ${'abc'[j]}) ${o}</label>`).join('')}</div>
+ <textarea id="C${i}w" placeholder="Why? (your own words)" style="min-height:44px"></textarea>
+ <div class="fb" id="C${i}fb"></div>
+ <label class="self"><input type="checkbox" id="C${i}s"> My reason matched the rule (+1)</label></div>`});
+html+=`<div class="bar"><button class="btn" onclick="checkC()">Check part C</button><span id="sC"></span></div>`;
+
+/* ---------- D ---------- */
+const D=[
+ ['The two new werewolves were surrendered themselves to stop the war.',['surrendered themselves','gave themselves up'],'R3','They did the action, so no passive.',v=>!has(v,'were surrendered')],
+ ['Deucalion tried to learn Scott and Malia how they fight.',['teach scott and malia how to fight'],'R9','Two changes: <i>teach</i>, and <i>how to fight</i>.'],
+ ['They hit and tortures him.',['hit him and tortured him'],'R1','Both verbs in the past. Hit does not change.'],
+ ["It's look like a book from another world.",['it looks like','it is like'],'R1','One verb slot.'],
+ ['Chris tried to find a solve outside the station.',['find a solution'],'R9','Solve = verb, solution = noun.'],
+ ['She wanted to take revenge from Scott.',['revenge on scott'],'R7','Fixed pair: revenge on.'],
+];
+html+=sec('D','Your own sentences, one more time','12 points','You wrote these about Teen Wolf. The show is finished; the mistakes are still yours. Write the fixed sentence and choose the rule.');
+D.forEach((d,i)=>{html+=`<div class="q" id="qD${i}"><span class="n">${i+1}.</span>${d[0]}<div class="row"><input type="text" id="D${i}c" placeholder="write the fixed sentence"><div style="flex:0 0 130px">${ruleSel('D'+i+'r')}</div></div><div class="fb" id="D${i}fb"></div></div>`});
+html+=`<div class="bar"><button class="btn" onclick="checkD()">Check part D</button><span id="sD"></span></div>`;
+
+/* ---------- E ---------- */
+const E=[
+ ['One sentence with <b>while</b>: past continuous + past simple. (R2)',v=>/\bwhile\b/.test(norm(v))&&/\b(was|were)\s+\w+ing\b/.test(norm(v))],
+ ['One sentence in the <b>passive, with by</b>. (R3)',v=>/\b(was|were)\s+\w+(ed|en|n|t|d)\b.*\bby\b/.test(norm(v))],
+ ['One sentence with <b>fell, hidden or shot</b>. (R4)',v=>/\b(fell|hidden|shot)\b/.test(norm(v))],
+ ["One negative sentence with <b>didn't</b>. (R5)",v=>/\b(didn't|did not)\s+\w+/.test(norm(v))],
+ ['One sentence about a thing (a sofa, a song, a letter) using <b>its</b> or <b>it</b>. (R8)',v=>/\b(its|it)\b/.test(norm(v))],
+];
+html+=sec('E','Now you write','10 points','Five sentences about the last Friends episode you watched (season 1 only). Every sentence has a job. The computer checks the job; you check the grammar with the rule card.');
+E.forEach((e,i)=>{html+=`<div class="q" id="qE${i}"><span class="n">${i+1}.</span>${e[0]}<textarea id="E${i}w" style="min-height:48px"></textarea><div class="fb" id="E${i}fb"></div><label class="self"><input type="checkbox" id="E${i}s"> My grammar is accurate (+1)</label></div>`});
+html+=`<div class="bar"><button class="btn" onclick="checkE()">Check part E</button><span id="sE"></span></div>`;
+html+=`<div class="final" id="modelE"></div>`;
+
+/* ---------- F ---------- */
+html+=sec('F','Second chance','5 points','<b>Close the rule card first</b> (click its title). Same rules, new sentences. If you get one wrong, that is the rule to review.');
+html+=`<div class="bar"><button class="btn alt" onclick="document.getElementById('cardwrap').open=false;window.scrollTo({top:0,behavior:'smooth'})">Close the card and go up</button></div>`;
+const F=[
+ ['While Phoebe <input type="text" id="F0a" style="width:150px" placeholder="(sing)">, a man <input type="text" id="F0b" style="width:150px" placeholder="(walk)"> into the coffee shop.'],
+ ['The apartment <input type="text" id="F1a" style="width:200px" placeholder="(clean)"> before the party.'],
+ ['<input type="text" id="F2a" style="width:200px" placeholder="(Who / break)"> the sofa?'],
+ ['They <input type="text" id="F3a" style="width:200px" placeholder="(not / watch)"> the last episode.'],
+ ['Phoebe tried to ___ Joey a new song. <span class="opts"><label><input type="radio" name="F4" value="learn"> learn</label><label><input type="radio" name="F4" value="teach"> teach</label></span>'],
+];
+F.forEach((f,i)=>{html+=`<div class="q" id="qF${i}"><span class="n">${i+1}.</span>${f[0]}<div class="fb" id="F${i}fb"></div></div>`});
+html+=`<div class="bar"><button class="btn" onclick="checkF()">Check part F</button><span id="sF"></span></div>`;
+
+/* ---------- Summary ---------- */
+html+=sec('✓','Your scoreboard','85 points','');
+html+=`<table class="sum"><tr><th>Part</th><th>Score</th><th>Rule I got wrong most</th></tr>${'ABCDEF'.split('').map(l=>`<tr><td>${l}</td><td id="sum${l}">0 / ${MAX[l]}</td><td id="miss${l}"></td></tr>`).join('')}</table>
+<div class="final" id="final"></div>
+<h3 style="font-family:system-ui">Three rules I still mix up, in my own words</h3><textarea id="mix" style="min-height:90px"></textarea>`;
+$('#app').innerHTML=html;
+
+/* ---------- logic ---------- */
+const missed={};
+function setPart(L,s,m){scores[L]=s;$('#s'+L).innerHTML=`<b>${s} / ${MAX[L]}</b>`;$('#sum'+L).textContent=`${s} / ${MAX[L]}`;$('#miss'+L).textContent=[...new Set(m)].join(', ')||'none';upd();finish()}
+function finish(){const n=Object.keys(scoresDone).length;if(n<6)return;const t=Object.values(scores).reduce((a,b)=>a+b,0);const f=$('#final');f.style.display='block';f.innerHTML=t>=70?`<b>${t} / 85.</b> You are ready for longer texts and the past perfect.`:t>=55?`<b>${t} / 85.</b> Same level next week, new texts. Review the rules in the last column.`:`<b>${t} / 85.</b> Keep these rules for two more weeks. Start with the rules in the last column.`}
+const scoresDone={};
+function checkA(){let s=0;A.forEach((q,i)=>{const id='A'+i,box=$('#q'+id),fb=$('#'+id+'fb');let p=0,ok=false;
+ if(q.type==='tf'){const v=(document.querySelector(`input[name=${id}]:checked`)||{}).value;const isF=v==='f';if(v&&((v==='f')===(q.ans===false)))p++;const c=$('#'+id+'c').value;if(p&&has(c,...q.fix))p++;ok=p===2}
+ else{const v=$('#'+id).value;ok=q.re(v);p=ok?2:0}
+ s+=p;mark(box,ok);fb.innerHTML=(ok?'<span class="a">Correct.</span> ':'<span style="color:var(--bad)">Not yet.</span> ')+'Answer: '+q.model});
+ scoresDone.A=1;setPart('A',s,[])}
+function checkB(){let s=0,m=[];BS.forEach((b,i)=>{const box=$('#qB'+i),fb=$('#B'+i+'fb'),c=$('#B'+i+'c').value,r=$('#B'+i+'r').value,okbox=$('#B'+i+'ok').checked;
+ if(!b[1]){const good=okbox&&!c.trim();mark(box,good);fb.innerHTML=good?'<span class="a">Correct: this sentence was already right.</span>':'This sentence was already correct. Do not change it.';return}
+ let p=0;const fixok=has(c,...b[1]);if(fixok)p++;if(r===b[2])p++;else m.push(b[2]);s+=p;mark(box,p===2);
+ fb.innerHTML=`${p===2?'<span class="a">Correct.</span> ':''}Fix: <span class="a">${b[1][0]}</span> · Rule <b>${b[2]}</b>. ${b[3]}`});
+ scoresDone.B=1;setPart('B',s,m)}
+function checkC(){let s=0,m=[];C.forEach((c,i)=>{const sel=(document.querySelector(`input[name=C${i}]:checked`)||{}).value;const ok=sel!==undefined&&+sel===c[2];if(ok)s++;else m.push(c[3]);if($('#C'+i+'s').checked)s++;mark($('#qC'+i),ok);$('#C'+i+'fb').innerHTML=`${ok?'<span class="a">Correct.</span> ':''}Answer: <span class="a">${c[1][c[2]]}</span> · Rule <b>${c[3]}</b>. ${c[4]}`});
+ scoresDone.C=1;setPart('C',Math.min(s,20),m)}
+function checkD(){let s=0,m=[];D.forEach((d,i)=>{const c=$('#D'+i+'c').value,r=$('#D'+i+'r').value;let ok=has(c,...d[1]);if(d[4]&&!d[4](c))ok=false;let p=0;if(ok)p++;if(r===d[2])p++;else m.push(d[2]);s+=p;mark($('#qD'+i),p===2);$('#D'+i+'fb').innerHTML=`${p===2?'<span class="a">Correct.</span> ':''}Fixed: <span class="a">${d[1][0]}</span> · Rule <b>${d[2]}</b>. ${d[3]}`});
+ scoresDone.D=1;setPart('D',s,m)}
+function checkE(){let s=0,m=[];E.forEach((e,i)=>{const v=$('#E'+i+'w').value;const ok=e[1](v);if(ok)s++;else m.push(['R2','R3','R4','R5','R8'][i]);if($('#E'+i+'s').checked&&ok)s++;mark($('#qE'+i),ok);$('#E'+i+'fb').innerHTML=ok?'<span class="a">The job is done.</span> Now check your grammar with the card, then tick the box.':'The sentence does not do the job yet. Read the instruction again and try another sentence.'});
+ const f=$('#modelE');f.style.display='block';f.innerHTML='<b>A model answer, to compare after you wrote yours:</b><br>While Monica was cooking dinner, Rachel walked into the apartment with a letter. The letter was written by her old boyfriend, and nobody wanted to read it. Joey fell asleep on the sofa after two minutes. Phoebe didn\'t understand the joke, so Chandler explained it again. Central Perk is famous for its orange sofa.';
+ scoresDone.E=1;setPart('E',Math.min(s,10),m)}
+function checkF(){let s=0,m=[];const chk=(i,ok,rule,ans)=>{if(ok)s++;else m.push(rule);mark($('#qF'+i),ok);$('#F'+i+'fb').innerHTML=(ok?'<span class="a">Correct.</span> ':'')+`Answer: <span class="a">${ans}</span> · Rule <b>${rule}</b>`};
+ chk(0,has($('#F0a').value,'was singing')&&has($('#F0b').value,'walked'),'R2','was singing / walked');
+ chk(1,has($('#F1a').value,'was cleaned'),'R3','was cleaned');
+ chk(2,has($('#F2a').value,'who broke'),'R5','Who broke');
+ chk(3,has($('#F3a').value,"didn't watch",'did not watch'),'R5',"didn't watch");
+ chk(4,((document.querySelector('input[name=F4]:checked')||{}).value)==='teach','R9','teach');
+ scoresDone.F=1;setPart('F',s,m)}
+/* persist inputs */
+document.querySelectorAll('input[type=text],textarea,select,input[type=radio],input[type=checkbox]').forEach(el=>{
+ const k=el.id||(el.name+'|'+el.value);
+ if(el.type==='radio'||el.type==='checkbox'){if(state[k])el.checked=true;el.addEventListener('change',()=>{state[k]=el.checked;if(el.type==='radio')document.querySelectorAll(`input[name=${el.name}]`).forEach(r=>state[r.name+'|'+r.value]=r.checked);save()})}
+ else{if(state[k]!==undefined)el.value=state[k];el.addEventListener('input',()=>{state[k]=el.value;save()})}
+});
+</script>
+</body>
+</html>
