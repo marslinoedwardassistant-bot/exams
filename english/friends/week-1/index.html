@@ -248,7 +248,8 @@ function evalItem(id){
   return{complete:!!(c&&r),right:has(c,...b[1])&&r===b[2],rule:b[2]}}
  if(L=='C'){const c=C[i],sel=S['C'+i],r=val('C'+i+'r');return{complete:sel!==undefined&&!!r,right:sel!==undefined&&+sel===c[2]&&r===c[3],rule:c[3]}}
  if(L=='D'){const d=D[i],c=val('D'+i+'c').trim(),r=val('D'+i+'r');let ok=has(c,...d[1]);if(d[4]&&!d[4](c))ok=false;return{complete:!!(c&&r),right:ok&&r===d[2],rule:d[2]}}
- if(L=='E'){const v=val('E'+i+'w').trim(),t=!!v&&E[i][1](v),f=efm(v);return{complete:!!v,right:t&&f,rule:t?'':EMODEL_RULE[i],note:t&&!f?'المهمة اتنفذت، لكن الجملة محتاجة حرف كبير في الأول وعلامة نهاية و4 كلمات على الأقل.':''}}
+ if(L=='E'){const v=val('E'+i+'w').trim(),t=!!v&&E[i][1](v),f=efm(v);const miss=[];if(!/^[A-Z]/.test(v))miss.push('حرف كبير في أول الجملة');if(!/[.!?]$/.test(v))miss.push('علامة نهاية (. أو ! أو ?)');if(v.split(/\s+/).length<4)miss.push('4 كلمات على الأقل');
+  return{complete:!!v,right:t&&f,rule:t?'':EMODEL_RULE[i],efb:(t?'المهمة اتنفذت ✓':'المهمة لسه ماتنفذتش')+' · '+(miss.length?'الشكل ناقص: '+miss.join('، '):'الشكل كامل ✓')}}
  if(L=='F'){const q=F[i],sel=S['F'+i];return{complete:sel!==undefined,right:sel!==undefined&&+sel===q[2],rule:q[3]}}
 }
 const rvd=id=>id[0]=='A'?!!S['Ar'+id.slice(1)]:!!S['r'+id];
@@ -266,9 +267,9 @@ function grade(){
   if(L=='A'&&e.right){p=w>0?1:2;mark('q'+id,true);f.innerHTML=GOOD('✓ صح! الترتيب مظبوط')+(w>0?' (نص الدرجة بعد محاولة غلط)':'');sc.A+=p;pts[id]=p;return}
   if(!chkd(id)){mark('q'+id,null);f.innerHTML='';pts[id]=0;return}
   if(!e.complete){mark('q'+id,null);f.innerHTML='<span class="inc">الإجابة ناقصة</span>';pts[id]=0;return}
-  if(e.right){p=w>0?1:2;mark('q'+id,true);f.innerHTML=GOOD('✓ صح')+(w>0?' (نص الدرجة بعد محاولة غلط)':'');if(w>0&&e.rule)miss[L].push(e.rule)}
+  if(e.right){p=w>0?1:2;mark('q'+id,true);f.innerHTML=GOOD('✓ صح')+(e.efb?' '+e.efb:'')+(w>0?' (نص الدرجة بعد محاولة غلط)':'');if(w>0&&e.rule)miss[L].push(e.rule)}
   else{mark('q'+id,false);if(e.rule)miss[L].push(e.rule);
-   f.innerHTML=X0+(e.note||(L=='A'?'الترتيب غلط. جرّب تاني أو اضغط أظهر الحل.':'غلط. راجع قاعدة '+rl(e.rule)+' في كارت القواعد.'))+(e.note&&e.rule?' '+rl(e.rule):'')}
+   f.innerHTML=X0+(e.efb?'غلط. '+e.efb+(e.rule?'. راجع قاعدة '+rl(e.rule):''):(e.note||(L=='A'?'الترتيب غلط. جرّب تاني أو اضغط أظهر الحل.':'غلط. راجع قاعدة '+rl(e.rule)+' في كارت القواعد.')))+(e.note&&e.rule?' '+rl(e.rule):'')}
   sc[L]+=p;pts[id]=p}));
  let t=0;for(const L in sc){t+=sc[L];$('#sum'+L).textContent=sc[L]+' / '+MAX[L];$('#miss'+L).textContent=[...new Set(miss[L])].join(', ')||'-'}
  $('#total').textContent=t;
