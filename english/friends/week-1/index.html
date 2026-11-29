@@ -5,61 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find It, Fix It, Learn It · Friends · Week 1</title>
 <style>
-:root{--ink:#14181c;--teal:#0d5c63;--soft:#f2f5f6;--line:#c8d2d6;--bad:#9b2226;--good:#0b6b3a}
+:root{--ink:#e8edf0;--teal:#2fb7c4;--soft:#1b252b;--line:#3a4a53;--bad:#ff8a8a;--good:#56d890;--bg:#0e1317;--btn:#1f8a96}
+html{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+body{margin:0;font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
 .wrap{max-width:820px;margin:0 auto;padding:0 16px 90px}
-header.top{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff}
+header.top{position:sticky;top:0;z-index:5;background:#0a2a2e;color:#fff;border-bottom:1px solid var(--teal)}
 header.top .in{max-width:820px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .score{font-weight:700;font-size:17px;direction:ltr}
-.btn{font:600 14px inherit;border:0;border-radius:6px;padding:7px 14px;cursor:pointer;background:#fff;color:var(--teal)}
-.btn.dark{background:var(--teal);color:#fff}
+.btn{font:600 14px inherit;border:1px solid var(--teal);border-radius:6px;padding:7px 14px;cursor:pointer;background:#16363b;color:#fff}
+.btn.dark{background:var(--btn);color:#fff;border-color:var(--btn)}.btn:hover{filter:brightness(1.2)}.inc{color:#ffd166}
 h1{font-size:26px;margin:22px 0 2px;direction:ltr;text-align:left}
 .sub{color:var(--teal);margin:0 0 6px}
 .en{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
 .sec{margin:34px 0 6px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px}
-.sec .num{font-weight:700;background:var(--teal);color:#fff;border-radius:4px;padding:1px 10px;direction:ltr}
+.sec .num{font-weight:700;background:var(--btn);color:#fff;border-radius:4px;padding:1px 10px;direction:ltr}
 .sec h2{font-size:18px;margin:0;flex:1}
-.sec .pts{font-size:13px;color:#4a545b}
-.hint{font-size:14px;color:#2c343a;margin:2px 0 10px}
+.sec .pts{font-size:13px;color:#9fb0b8}
+.hint{font-size:14px;color:#b9c6cc;margin:2px 0 10px}
 details.cardwrap{border:1px solid var(--teal);margin:14px 0}
-details.cardwrap>summary{background:var(--teal);color:#fff;font-weight:700;padding:8px 12px;cursor:pointer}
+details.cardwrap>summary{background:var(--btn);color:#fff;font-weight:700;padding:8px 12px;cursor:pointer}
 .card{padding:8px 12px 4px;direction:ltr}
 .card .card-h{display:none}
 .rcard{display:flex;gap:8px;margin-bottom:9px;font-size:14px;font-family:"Noto Serif",Georgia,serif}
 .rcard .r{font:700 11px system-ui;color:var(--teal);border:1px solid var(--teal);border-radius:3px;padding:1px 5px;height:19px;flex:none}
-.rcard .txt{flex:1}
-.bad{color:var(--bad);font-style:italic}.good{color:var(--good);font-style:italic}.eg{font-style:italic;color:#3f4a51}
-.rar{display:block;border-top:1px dashed var(--line);margin-top:4px;padding-top:4px;color:#0d4a50;text-align:right;direction:rtl;font-family:"Noto Sans Arabic",sans-serif}
+.rcard .txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.bad{color:var(--bad);font-style:italic}.good{color:var(--good);font-style:italic}.eg{font-style:italic;color:#b9c6cc}
+.rar{display:block;border-top:1px dashed var(--line);margin-top:4px;padding-top:4px;color:#8fdce5;text-align:right;direction:rtl;font-family:"Noto Sans Arabic",sans-serif}
 .exr{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:3px;direction:ltr}
-.ex{direction:ltr;unicode-bidi:isolate;font-style:italic;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:0 5px;white-space:nowrap}
+.ex{direction:ltr;unicode-bidi:isolate;font-style:italic;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:0 5px;white-space:normal}
 .ar2{font-family:"Noto Sans Arabic",sans-serif;font-style:normal}
 .q{margin:12px 0;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:15px}
-.q.ok{border-color:var(--good);background:#f1faf4}.q.no{border-color:var(--bad);background:#fdf3f3}
+.q{background:#141c21}.q.ok{border-color:var(--good);background:#10261b}.q.no{border-color:var(--bad);background:#2b1416}
 .n{font-weight:700;color:var(--teal);margin-left:6px}
 .sent{direction:ltr;text-align:left;font-family:"Noto Serif",Georgia,serif;font-size:16px;margin:4px 0}
-input[type=text],textarea,select{font:15px "Noto Sans",system-ui,sans-serif;border:1px solid #8a959b;border-radius:6px;padding:7px 9px;max-width:100%;direction:ltr;text-align:left}
+input[type=text],textarea,select{font:15px "Noto Sans",system-ui,sans-serif;border:1px solid #5b6d77;background:#1b252b;color:var(--ink);border-radius:6px;padding:7px 9px;max-width:100%;direction:ltr;text-align:left}
 input[type=text]{width:100%;margin-top:6px}
 textarea{width:100%;min-height:54px;margin-top:6px}
 select{margin-top:6px;direction:rtl}
 .opts{direction:ltr;text-align:left}
-.opts label{display:inline-block;margin:6px 8px 0 0;padding:6px 12px;border:1px solid #8a959b;border-radius:20px;cursor:pointer;font:15px "Noto Sans",system-ui,sans-serif}
+.opts label{display:inline-block;margin:6px 8px 0 0;padding:6px 12px;border:1px solid #5b6d77;background:#1b252b;color:var(--ink);border-radius:20px;cursor:pointer;font:15px "Noto Sans",system-ui,sans-serif}
 .opts input{display:none}
-.opts label:has(input:checked){background:var(--teal);color:#fff;border-color:var(--teal)}
+.opts label:has(input:checked){background:var(--btn);color:#fff;border-color:#7fe0ea}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
 .fb{font-size:14px;margin-top:6px;display:none}
 .q.ok .fb,.q.no .fb{display:block}
 .fb .a{color:var(--good);font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .tray,.pool{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;min-height:42px;padding:6px;border-radius:6px}
-.tray{border:2px dashed #8a959b;margin:6px 0;background:#fafcfc}
-.chip{font:16px "Noto Serif",Georgia,serif;background:var(--soft);border:1px solid var(--teal);border-radius:6px;padding:4px 10px;cursor:pointer;user-select:none}
-.chip:hover{background:#dfeceb}
+.tray{border:2px dashed #5b6d77;margin:6px 0;background:#10171b}
+.chip{color:var(--ink);font:16px "Noto Serif",Georgia,serif;background:var(--soft);border:1px solid var(--teal);border-radius:6px;padding:4px 10px;cursor:pointer;user-select:none}
+.chip:hover{background:#27414a}
 .chip.used{opacity:.25;pointer-events:none}
-.mini{font-size:13px;margin-top:4px}
+.mini{font-size:13px;margin-top:8px}.q.ok .fb,.q.no .fb{color:var(--ink)}
 .self{font-size:14px;margin-top:6px;display:block}
 .sum{border-collapse:collapse;width:100%;margin-top:10px}
 .sum td,.sum th{border:1px solid var(--line);padding:6px 10px;font-size:14px;text-align:right}
-.final{margin-top:14px;padding:14px;background:var(--soft);border-right:4px solid var(--teal);font-size:15px}
+.final{margin-top:14px;padding:14px;color:var(--ink);background:var(--soft);border-right:4px solid var(--teal);font-size:15px}
 </style>
 </head>
 <body>
@@ -67,9 +68,9 @@ select{margin-top:6px;direction:rtl}
 <div class="wrap">
 <h1>Find It, Fix It, Learn It</h1>
 <p class="sub">اختبار بيعلّمك · الأسبوع الأول · Friends سيزون 1</p>
-<p class="hint">حل جزء جزء. التصحيح بيحصل لوحده أول ما تجاوب، ومعاه القاعدة. افتح كارت القواعد وانت بتحل.</p>
+<p class="hint">الحل جزء جزء. بعد كل سؤال زرار تأكيد: مفيش تصحيح ولا إجابة بتظهر قبل الضغط عليه. كارت القواعد مفتوح أثناء الحل.</p>
 
-<details class="cardwrap" id="cardwrap" open><summary>كارت القواعد · Rule card (اضغط للقفل)</summary>
+<details class="cardwrap" id="cardwrap" open><summary>كارت القواعد · Rule card (الضغط للقفل)</summary>
 <div class="card">
   <div class="card-h"><span>Rule card &middot; <span class="ar" style="display:inline">كارت القواعد</span></span><span>keep this open while you work</span></div>
   <div class="card-body">
@@ -102,7 +103,7 @@ const MAX={A:14,B:24,C:20,D:12,E:10,F:5};
 const sec=(L,t,p,h)=>`<div class="sec"><span class="num">${L}</span><h2>${t}</h2><span class="pts">${p}</span></div><p class="hint">${h}</p>`;
 let html='';
 
-/* ---- A: رتّب الكلمات ---- */
+/* A */
 const A=[
  'While Monica was cooking, Rachel arrived.',
  'The song was written by Phoebe.',
@@ -113,8 +114,8 @@ const A=[
  'The letter was hidden for a long time.'
 ];
 const shuffle=(a,seed)=>{a=a.slice();let s=seed*9301+49297;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-html+=sec('A','رتّب الكلمات','14 درجة','اضغط على الكلمات بالترتيب عشان تكوّن الجملة الصح. اضغط على كلمة في الخط المنقط عشان ترجعها.');
-A.forEach((s,i)=>{const w=s.split(' ');html+=`<div class="q" id="qA${i}"><span class="n">${i+1}</span><div class="tray" id="tA${i}"></div><div class="pool" id="pA${i}"></div><div class="mini"><button class="btn dark" onclick="clrA(${i})">امسح</button> <button class="btn dark" onclick="chkA(${i})">تأكد</button></div><div class="fb" id="fA${i}"></div></div>`});
+html+=sec('A','ترتيب الكلمات','14 درجة','الضغط على الكلمات بالترتيب لتكوين الجملة. الضغط على كلمة في الخط المنقط لإرجاعها.');
+A.forEach((s,i)=>{const w=s.split(' ');html+=`<div class="q" id="qA${i}"><span class="n">${i+1}</span><div class="tray" id="tA${i}"></div><div class="pool" id="pA${i}"></div><div class="mini"><button class="btn dark" onclick="clrA(${i})">مسح</button> <button class="btn dark" onclick="chkA(${i})">تأكيد</button></div><div class="fb" id="fA${i}"></div></div>`});
 
 /* ---- B ---- */
 const BS=[
@@ -134,10 +135,10 @@ const BS=[
  ["At the end of the first season, Ross's son was naming Ben.",['was named ben','was named'],'R3','مبني للمجهول: was + named'],
  ['Chandler wanted to take revenge from Joey for the joke.',['revenge on'],'R7','الصح revenge on'],
 ];
-html+=sec('B','لاقي الغلطات','24 درجة','القصة فيها 15 جملة: 12 جملة فيها غلطة، و3 جمل صح. للجملة الغلط: اكتب الكلمات الصح واختار القاعدة. للجملة الصح: علّم عليها.');
+html+=sec('B','إيجاد الغلطات','24 درجة','القصة فيها 15 جملة: 12 فيها غلطة و3 صح. للجملة الغلط: كتابة الكلمات الصح واختيار القاعدة. للجملة الصح: تعليم المربع.');
 BS.forEach((b,i)=>{html+=`<div class="q" id="qB${i}"><span class="n">${i+1}</span><div class="sent">${b[0]}</div>
  <div class="row"><input type="text" id="B${i}c" data-k="B${i}c" placeholder="الكلمات الصح"><div style="flex:0 0 150px">${ruleSel('B'+i+'r')}</div></div>
- <label class="self"><input type="checkbox" id="B${i}ok" data-k="B${i}ok"> الجملة دي صح</label><div class="fb" id="fB${i}"></div></div>`});
+ <label class="self"><input type="checkbox" id="B${i}ok" data-k="B${i}ok"> الجملة دي صح</label><div class="mini"><button class="btn dark chk" onclick="chk('B${i}')">تأكيد</button></div><div class="fb" id="fB${i}"></div></div>`});
 
 /* ---- C ---- */
 const C=[
@@ -152,9 +153,9 @@ const C=[
  ['He sent a ___ to his old friend.',['massage','message','messag'],1,'R9','message = رسالة'],
  ['My uncle is a car ___; he sells old cars.',['sales','dealer','shop'],1,'R9','dealer = تاجر'],
 ];
-html+=sec('C','اختار واكتب القاعدة','20 درجة','اختار الإجابة الصح (درجة)، وبعدها اختار رقم القاعدة اللي ورا الإجابة (درجة).');
+html+=sec('C','اختيار الإجابة والقاعدة','20 درجة','اختيار الإجابة الصح (درجة)، ثم اختيار رقم القاعدة (درجة).');
 C.forEach((c,i)=>{html+=`<div class="q" id="qC${i}"><span class="n">${i+1}</span><div class="sent">${c[0].replace('___','<b>_____</b>')}</div>
- <div class="opts">${c[1].map((o,j)=>`<label><input type="radio" name="C${i}" value="${j}" data-k="C${i}"> ${o}</label>`).join('')}</div>${ruleSel('C'+i+'r')}<div class="fb" id="fC${i}"></div></div>`});
+ <div class="opts">${c[1].map((o,j)=>`<label><input type="radio" name="C${i}" value="${j}" data-k="C${i}"> ${o}</label>`).join('')}</div>${ruleSel('C'+i+'r')}<div class="mini"><button class="btn dark chk" onclick="chk('C${i}')">تأكيد</button></div><div class="fb" id="fC${i}"></div></div>`});
 
 /* ---- D ---- */
 const D=[
@@ -165,8 +166,8 @@ const D=[
  ['Chris tried to find a solve outside the station.',['find a solution'],'R9','solution هو الاسم'],
  ['She wanted to take revenge from Scott.',['revenge on scott'],'R7','الصح revenge on'],
 ];
-html+=sec('D','جملك إنتِ','12 درجة','دي جمل كتبتيها زمان عن Teen Wolf. اكتب الجملة صح واختار القاعدة.');
-D.forEach((d,i)=>{html+=`<div class="q" id="qD${i}"><span class="n">${i+1}</span><div class="sent">${d[0]}</div><div class="row"><input type="text" id="D${i}c" data-k="D${i}c" placeholder="الجملة الصح"><div style="flex:0 0 150px">${ruleSel('D'+i+'r')}</div></div><div class="fb" id="fD${i}"></div></div>`});
+html+=sec('D','جمل قديمة','12 درجة','جمل مكتوبة قبل كده عن Teen Wolf. المطلوب كتابة الجملة صح واختيار القاعدة.');
+D.forEach((d,i)=>{html+=`<div class="q" id="qD${i}"><span class="n">${i+1}</span><div class="sent">${d[0]}</div><div class="row"><input type="text" id="D${i}c" data-k="D${i}c" placeholder="الجملة الصح"><div style="flex:0 0 150px">${ruleSel('D'+i+'r')}</div></div><div class="mini"><button class="btn dark chk" onclick="chk('D${i}')">تأكيد</button></div><div class="fb" id="fD${i}"></div></div>`});
 
 /* ---- E ---- */
 const E=[
@@ -176,8 +177,8 @@ const E=[
  ['جملة نفي بـ <b class="en">didn\'t</b> (R5)',v=>/\b(didn't|did not)\s+\w+/.test(norm(v))],
  ['جملة عن شيء (كنبة، أغنية، جواب) فيها <b class="en">its</b> أو <b class="en">it</b> (R8)',v=>/\b(its|it)\b/.test(norm(v))],
 ];
-html+=sec('E','اكتبي','10 درجات','5 جمل عن آخر حلقة من Friends شفتيها (سيزون 1). كل جملة ليها مهمة. الكمبيوتر بيشوف المهمة (درجة)، وإنتِ تتأكدي من القواعد وتعلّمي (درجة).');
-E.forEach((e,i)=>{html+=`<div class="q" id="qE${i}"><span class="n">${i+1}</span>${e[0]}<textarea id="E${i}w" data-k="E${i}w"></textarea><div class="fb" id="fE${i}"></div><label class="self"><input type="checkbox" id="E${i}s" data-k="E${i}s"> القواعد عندي صح (+1)</label></div>`});
+html+=sec('E','كتابة','10 درجات','5 جمل عن آخر حلقة من Friends (سيزون 1). لكل جملة مهمة. درجة لتنفيذ المهمة، ودرجة لشكل الجملة (حرف كبير، علامة نهاية، 4 كلمات على الأقل).');
+E.forEach((e,i)=>{html+=`<div class="q" id="qE${i}"><span class="n">${i+1}</span>${e[0]}<textarea id="E${i}w" data-k="E${i}w"></textarea><div class="mini"><button class="btn dark chk" onclick="chk('E${i}')">تأكيد</button></div><div class="fb" id="fE${i}"></div></div>`});
 
 /* ---- F ---- */
 const F=[
@@ -187,13 +188,13 @@ const F=[
  ['They ___ the last episode.',["didn't watched","didn't watch","don't watched"],1,'R5'],
  ['Phoebe tried to ___ Joey a new song.',['learn','teach'],1,'R9'],
 ];
-html+=sec('F','تحدي أخير','5 درجات','من غير كارت القواعد: اضغط على الزرار وقفله. اختار الإجابة الصح بس.');
-html+=`<div class="mini"><button class="btn dark" onclick="document.getElementById('cardwrap').open=false;window.scrollTo({top:0,behavior:'smooth'})">اقفل الكارت</button></div>`;
-F.forEach((f,i)=>{html+=`<div class="q" id="qF${i}"><span class="n">${i+1}</span><div class="sent">${f[0].replace('___','<b>_____</b>')}</div><div class="opts">${f[1].map((o,j)=>`<label><input type="radio" name="F${i}" value="${j}" data-k="F${i}"> ${o}</label>`).join('')}</div><div class="fb" id="fF${i}"></div></div>`});
+html+=sec('F','تحدي أخير','5 درجات','من غير كارت القواعد: قفل الكارت أولا، ثم اختيار الإجابة الصح.');
+html+=`<div class="mini"><button class="btn dark" onclick="document.getElementById('cardwrap').open=false;window.scrollTo({top:0,behavior:'smooth'})">قفل الكارت</button></div>`;
+F.forEach((f,i)=>{html+=`<div class="q" id="qF${i}"><span class="n">${i+1}</span><div class="sent">${f[0].replace('___','<b>_____</b>')}</div><div class="opts">${f[1].map((o,j)=>`<label><input type="radio" name="F${i}" value="${j}" data-k="F${i}"> ${o}</label>`).join('')}</div><div class="mini"><button class="btn dark chk" onclick="chk('F${i}')">تأكيد</button></div><div class="fb" id="fF${i}"></div></div>`});
 
 /* ---- scoreboard ---- */
 html+=sec('✓','النتيجة','85 درجة','');
-html+=`<table class="sum"><tr><th>الجزء</th><th>الدرجة</th><th>القواعد اللي غلطتي فيها</th></tr>${'ABCDEF'.split('').map(l=>`<tr><td>${l}</td><td id="sum${l}">0 / ${MAX[l]}</td><td id="miss${l}"></td></tr>`).join('')}</table><div class="final" id="final"></div>`;
+html+=`<table class="sum"><tr><th>الجزء</th><th>الدرجة</th><th>القواعد اللي حصل فيها غلط</th></tr>${'ABCDEF'.split('').map(l=>`<tr><td>${l}</td><td id="sum${l}">0 / ${MAX[l]}</td><td id="miss${l}"></td></tr>`).join('')}</table><div class="final" id="final"></div>`;
 $('#app').innerHTML=html;
 
 /* ---- A widgets ---- */
@@ -204,6 +205,7 @@ function renderA(i){
  $('#tA'+i).innerHTML=ch.map((k,p)=>`<span class="chip" onclick="popA(${i},${p})">${AW[i][k]}</span>`).join('');
  $('#pA'+i).innerHTML=ORD[i].map(k=>`<span class="chip ${ch.includes(k)?'used':''}" onclick="pushA(${i},${k})">${AW[i][k]}</span>`).join('');
 }
+function chk(id){S['c'+id]=true;save();grade()}
 function chkA(i){if((S['A'+i]||[]).length<AW[i].length)return;S['Ac'+i]=true;save();grade()}
 function pushA(i,k){S['Ac'+i]=false;S['A'+i]=[...(S['A'+i]||[]),k];save();renderA(i);grade()}
 function popA(i,p){S['Ac'+i]=false;const a=[...(S['A'+i]||[])];a.splice(p,1);S['A'+i]=a;save();renderA(i);grade()}
@@ -223,44 +225,49 @@ function grade(){
   $('#fA'+i).innerHTML=T(ok)+(ok?'':'الجملة الصح: <span class="a">'+s+'</span>')});
  // B
  BS.forEach((b,i)=>{const c=val('B'+i+'c').trim(),r=val('B'+i+'r'),okb=document.getElementById('B'+i+'ok').checked,f=$('#fB'+i);
-  if(!c&&!r&&!okb){mark('qB'+i,null);f.innerHTML='';return}
-  if(!b[1]){const g=okb&&!c;mark('qB'+i,g);f.innerHTML=g?T(true)+'الجملة دي كانت صح من الأول':T(false)+'الجملة دي صح، ماتغيّرهاش'; return}
-  if(!c||!r){mark('qB'+i,null);f.innerHTML='';return}
+  if(!S['cB'+i]){mark('qB'+i,null);f.innerHTML='';return}
+  if(!c&&!r&&!okb){mark('qB'+i,null);f.innerHTML='<span class="inc">الإجابة ناقصة</span>';return}
+  if(!b[1]){const g=okb&&!c;mark('qB'+i,g);f.innerHTML=g?T(true)+'الجملة دي كانت صح من الأول':T(false)+'الجملة دي صح ولا تحتاج تغيير'; return}
+  if(!c||!r){mark('qB'+i,null);f.innerHTML='<span class="inc">الإجابة ناقصة</span>';return}
   let p=0;const fx=!okb&&has(c,...b[1]);if(fx)p++;if(r===b[2])p++;else miss.B.push(b[2]);sc.B+=p;mark('qB'+i,p===2);
   f.innerHTML=T(p===2)+`الصح: <span class="a">${b[1][0]}</span> · قاعدة <b>${b[2]}</b> · ${b[3]}`});
  // C
  C.forEach((c,i)=>{const sel=S['C'+i],r=val('C'+i+'r'),f=$('#fC'+i);
-  if(sel===undefined||!r){mark('qC'+i,null);f.innerHTML='';return}
+  if(!S['cC'+i]){mark('qC'+i,null);f.innerHTML='';return}
+  if(sel===undefined||!r){mark('qC'+i,null);f.innerHTML='<span class="inc">الإجابة ناقصة</span>';return}
   const a=+sel===c[2],rr=r===c[3];if(a)sc.C++;if(rr)sc.C++;else miss.C.push(c[3]);mark('qC'+i,a&&rr);
   f.innerHTML=T(a&&rr)+`الصح: <span class="a">${c[1][c[2]]}</span> · قاعدة <b>${c[3]}</b> · ${c[4]}`});
  // D
  D.forEach((d,i)=>{const c=val('D'+i+'c').trim(),r=val('D'+i+'r'),f=$('#fD'+i);
-  if(!c||!r){mark('qD'+i,null);f.innerHTML='';return}
+  if(!S['cD'+i]){mark('qD'+i,null);f.innerHTML='';return}
+  if(!c||!r){mark('qD'+i,null);f.innerHTML='<span class="inc">الإجابة ناقصة</span>';return}
   let ok=has(c,...d[1]);if(d[4]&&!d[4](c))ok=false;let p=0;if(ok)p++;if(r===d[2])p++;else miss.D.push(d[2]);sc.D+=p;mark('qD'+i,p===2);
   f.innerHTML=T(p===2)+`الصح: <span class="a">${d[1][0]}</span> · قاعدة <b>${d[2]}</b> · ${d[3]}`});
  // E
  E.forEach((e,i)=>{const v=val('E'+i+'w').trim(),f=$('#fE'+i);
-  if(!v){mark('qE'+i,null);f.innerHTML='';return}
-  const ok=e[1](v);if(ok){sc.E++;if(document.getElementById('E'+i+'s').checked)sc.E++}else miss.E.push(['R2','R3','R4','R5','R8'][i]);
-  mark('qE'+i,ok);f.innerHTML=ok?T(true)+'المهمة اتعملت. راجعي القواعد وعلّمي على المربع.':T(false)+'الجملة لسه ماعملتش المهمة. جرّبي جملة تانية.'});
+  if(!S['cE'+i]){mark('qE'+i,null);f.innerHTML='';return}
+  if(!v){mark('qE'+i,null);f.innerHTML='<span class="inc">الإجابة ناقصة</span>';return}
+  const ok=e[1](v);const form=/^[A-Z]/.test(v)&&/[.!?]$/.test(v)&&v.split(/\s+/).length>=4;if(ok){sc.E++;if(form)sc.E++}else miss.E.push(['R2','R3','R4','R5','R8'][i]);
+  mark('qE'+i,ok&&form);f.innerHTML=ok?(form?T(true)+'المهمة اتنفذت والجملة كاملة.':T(false)+'المهمة اتنفذت، لكن الجملة محتاجة حرف كبير في الأول وعلامة نهاية و4 كلمات على الأقل.'):T(false)+'الجملة لسه مش بتنفذ المهمة. المطلوب محاولة جملة تانية.'});
  // F
  F.forEach((q,i)=>{const sel=S['F'+i],f=$('#fF'+i);
-  if(sel===undefined){mark('qF'+i,null);f.innerHTML='';return}
+  if(!S['cF'+i]){mark('qF'+i,null);f.innerHTML='';return}
+  if(sel===undefined){mark('qF'+i,null);f.innerHTML='<span class="inc">الإجابة ناقصة</span>';return}
   const ok=+sel===q[2];if(ok)sc.F++;else miss.F.push(q[3]);mark('qF'+i,ok);
   f.innerHTML=T(ok)+`الصح: <span class="a">${q[1][q[2]]}</span> · قاعدة <b>${q[3]}</b>`});
  let t=0;for(const L in sc){t+=sc[L];$('#sum'+L).textContent=sc[L]+' / '+MAX[L];$('#miss'+L).textContent=[...new Set(miss[L])].join(', ')||'-'}
  $('#total').textContent=t;
- $('#final').innerHTML=t>=70?`<b>${t} / 85</b>: جاهزة لنصوص أطول والـ past perfect.`:t>=55?`<b>${t} / 85</b>: نفس المستوى الأسبوع الجاي، بنصوص جديدة.`:`<b>${t} / 85</b>: كمّلي نفس القواعد أسبوعين، وابدئي بالقواعد اللي في الجدول.`;
+ $('#final').innerHTML=t>=70?`<b>${t} / 85</b>: المستوى جاهز لنصوص أطول والـ past perfect.`:t>=55?`<b>${t} / 85</b>: نفس المستوى الأسبوع الجاي، بنصوص جديدة.`:`<b>${t} / 85</b>: الأفضل تكملة نفس القواعد أسبوعين، مع البدء بالقواعد اللي في الجدول.`;
  window.__sc=sc;
 }
 /* ---- persist + live events ---- */
 document.querySelectorAll('[data-k]').forEach(el=>{
- const k=el.dataset.k;
- if(el.type==='radio'){if(S[k]!==undefined&&+S[k]===+el.value)el.checked=true;el.addEventListener('change',()=>{S[k]=+el.value;save();grade()})}
- else if(el.type==='checkbox'){if(S[k])el.checked=true;el.addEventListener('change',()=>{S[k]=el.checked;save();grade()})}
- else{if(S[k]!==undefined)el.value=S[k];let tm;const h=()=>{S[k]=el.value;save();grade()};el.addEventListener('change',h);el.addEventListener('input',()=>{S[k]=el.value;save();clearTimeout(tm);tm=setTimeout(grade,900)})}
+ const k=el.dataset.k;const qid=(k.match(/^[A-F]\d+/)||[''])[0];const unck=()=>{if(qid)S['c'+qid]=false};
+ if(el.type==='radio'){if(S[k]!==undefined&&+S[k]===+el.value)el.checked=true;el.addEventListener('change',()=>{unck();S[k]=+el.value;save();grade()})}
+ else if(el.type==='checkbox'){if(S[k])el.checked=true;el.addEventListener('change',()=>{unck();S[k]=el.checked;save();grade()})}
+ else{if(S[k]!==undefined)el.value=S[k];let tm;const h=()=>{unck();S[k]=el.value;save();grade()};el.addEventListener('change',h);el.addEventListener('input',()=>{unck();S[k]=el.value;save();grade()})}
 });
-function resetAll(){if(confirm('تمسحي كل إجاباتك؟')){localStorage.removeItem('fiflw1c');location.reload()}}
+function resetAll(){if(confirm('مسح كل الإجابات؟')){localStorage.removeItem('fiflw1c');location.reload()}}
 grade();
 </script>
 </body>
