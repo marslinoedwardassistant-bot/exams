@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find It, Fix It, Learn It · Friends · Week 1</title>
 <style>
 :root{--ink:#e8edf0;--teal:#2fb7c4;--soft:#1b252b;--line:#3a4a53;--bad:#ff8a8a;--good:#56d890;--bg:#0e1317;--btn:#1f8a96}
@@ -243,7 +243,7 @@ function evalItem(id){
  const L=id[0],i=+id.slice(1);
  if(L=='A'){const ch=S['A'+i]||[],n=AW[i].length;return{complete:ch.length===n,right:ch.length===n&&norm(ch.map(k=>AW[i][k]).join(' '))===norm(A[i]),rule:''}}
  if(L=='B'){const b=BS[i],c=val('B'+i+'c').trim(),r=val('B'+i+'r'),okb=document.getElementById('B'+i+'ok').checked;
-  if(!b[1])return{complete:!!(okb||c||r),right:okb&&!c&&!r,rule:'',note:'الجملة دي صح من الأول، مفيش فيها غلطة'};
+  if(!b[1])return{complete:!!(okb||c||r),right:okb&&!c&&!r,rule:'',note:'مراجعة الجملة والقواعد في الكارت مطلوبة'};
   if(okb)return{complete:true,right:false,rule:b[2]};
   return{complete:!!(c&&r),right:has(c,...b[1])&&r===b[2],rule:b[2]}}
  if(L=='C'){const c=C[i],sel=S['C'+i],r=val('C'+i+'r');return{complete:sel!==undefined&&!!r,right:sel!==undefined&&+sel===c[2]&&r===c[3],rule:c[3]}}
