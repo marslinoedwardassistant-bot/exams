@@ -157,6 +157,16 @@ table.sum{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;b
 .mini+.fb{margin-top:12px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes slide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* rules popup */
+#rulesFab{position:fixed;bottom:18px;inset-inline-start:16px;z-index:40;display:flex;align-items:center;gap:7px;padding:11px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--btn);color:#fff;font:700 14.5px "Noto Sans Arabic",system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:transform .12s}
+#rulesFab:active{transform:scale(.95)}
+#rulesModal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(20,15,10,.72);backdrop-filter:blur(4px);padding:14px}
+#rulesModal.open{display:flex}
+#rulesModal .sheet{width:min(760px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+#rulesModal .mhead{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#4c4033;font-weight:700;flex:none}
+#rulesModal .mclose{margin-inline-start:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:var(--s2);color:var(--muted);font-size:16px;cursor:pointer;display:grid;place-items:center}
+#rulesModal .mclose:hover{color:var(--ink)}
+#rulesModal .mbody{overflow-y:auto;padding:12px;direction:ltr;-webkit-overflow-scrolling:touch}
 @keyframes pop{0%{transform:scale(.985)}60%{transform:scale(1.004)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -193,6 +203,13 @@ table.sum{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;b
 
 </details>
 <div id="app"></div>
+</div>
+<button id="rulesFab" onclick="openRules()" aria-label="افتح كارت القواعد">&#x1F4D6; القواعد</button>
+<div id="rulesModal" role="dialog" aria-modal="true" aria-label="كارت القواعد" onclick="if(event.target===this)closeRules()">
+ <div class="sheet">
+  <div class="mhead"><span>كارت القواعد &middot; Rule card</span><button class="mclose" onclick="closeRules()" aria-label="اقفل">&#10005;</button></div>
+  <div class="mbody" id="rulesBody"></div>
+ </div>
 </div>
 <script>
 const $=s=>document.querySelector(s);
@@ -415,6 +432,9 @@ function exportReport(){
  const txt='\ufeff'+head.join('\n')+L.join('\n')+'\n\n----------------------------------------\nJSON\n'+JSON.stringify({exported:stamp,total:+$('#total').textContent,max:100,parts:sc,questions:Q},null,1);
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=`exam-report-${stamp.replace(/[: ]/g,'-')}.txt`;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);window.__report=txt;
 }
+function openRules(){const b=$('#rulesBody');if(!b.dataset.filled){b.innerHTML=document.querySelector('#cardwrap .card-body').innerHTML;b.dataset.filled=1}$('#rulesModal').classList.add('open');document.body.style.overflow='hidden'}
+function closeRules(){$('#rulesModal').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRules()});
 function resetAll(){if(confirm('مسح كل الإجابات؟')){localStorage.removeItem('fiflw1c');location.reload()}}
 grade();
 </script>
