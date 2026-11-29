@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,68 +7,69 @@
 <style>
 :root{--ink:#14181c;--teal:#0d5c63;--soft:#f2f5f6;--line:#c8d2d6;--bad:#9b2226;--good:#0b6b3a}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Serif",Georgia,serif;color:var(--ink);background:#fff;line-height:1.5}
-.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
-header.top{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;font-family:system-ui,"Noto Sans",sans-serif}
-header.top .in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-header.top b{font-size:15px}
-.score{font-size:15px;font-weight:700}
-.btn{font:600 13px system-ui,sans-serif;border:0;border-radius:4px;padding:7px 12px;cursor:pointer;background:var(--teal);color:#fff}
-.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
-header.top .btn{background:#fff;color:var(--teal)}
-h1{font-family:system-ui,sans-serif;font-size:30px;margin:26px 0 2px}
-.kick{font:700 11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-top:22px}
-.ar{font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;direction:rtl;unicode-bidi:isolate}
-.sec{margin:34px 0 8px;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:5px}
-.sec .num{font:700 13px system-ui;background:var(--teal);color:#fff;border-radius:3px;padding:2px 8px}
-.sec h2{font:700 18px system-ui,sans-serif;margin:0;flex:1}
-.sec .pts{font:13px system-ui;color:#4a545b}
-.hint{font:14px system-ui,sans-serif;color:#2c343a;margin:4px 0 10px}
+body{margin:0;font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 90px}
+header.top{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff}
+header.top .in{max-width:820px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.score{font-weight:700;font-size:17px;direction:ltr}
+.btn{font:600 14px inherit;border:0;border-radius:6px;padding:7px 14px;cursor:pointer;background:#fff;color:var(--teal)}
+.btn.dark{background:var(--teal);color:#fff}
+h1{font-size:26px;margin:22px 0 2px;direction:ltr;text-align:left}
+.sub{color:var(--teal);margin:0 0 6px}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
+.sec{margin:34px 0 6px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sec .num{font-weight:700;background:var(--teal);color:#fff;border-radius:4px;padding:1px 10px;direction:ltr}
+.sec h2{font-size:18px;margin:0;flex:1}
+.sec .pts{font-size:13px;color:#4a545b}
+.hint{font-size:14px;color:#2c343a;margin:2px 0 10px}
 details.cardwrap{border:1px solid var(--teal);margin:14px 0}
-details.cardwrap>summary{background:var(--teal);color:#fff;font:700 14px system-ui;padding:8px 12px;cursor:pointer}
-.card{padding:8px 12px 4px}
+details.cardwrap>summary{background:var(--teal);color:#fff;font-weight:700;padding:8px 12px;cursor:pointer}
+.card{padding:8px 12px 4px;direction:ltr}
 .card .card-h{display:none}
-.rcard{display:flex;gap:8px;margin-bottom:9px;font-size:14px}
+.rcard{display:flex;gap:8px;margin-bottom:9px;font-size:14px;font-family:"Noto Serif",Georgia,serif}
 .rcard .r{font:700 11px system-ui;color:var(--teal);border:1px solid var(--teal);border-radius:3px;padding:1px 5px;height:19px;flex:none}
 .rcard .txt{flex:1}
 .bad{color:var(--bad);font-style:italic}.good{color:var(--good);font-style:italic}.eg{font-style:italic;color:#3f4a51}
-.rar{display:block;border-top:1px dashed var(--line);margin-top:4px;padding-top:4px;color:#0d4a50;text-align:right;font-size:14px}
+.rar{display:block;border-top:1px dashed var(--line);margin-top:4px;padding-top:4px;color:#0d4a50;text-align:right;direction:rtl;font-family:"Noto Sans Arabic",sans-serif}
 .exr{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:3px;direction:ltr}
 .ex{direction:ltr;unicode-bidi:isolate;font-style:italic;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:0 5px;white-space:nowrap}
 .ar2{font-family:"Noto Sans Arabic",sans-serif;font-style:normal}
-.reading{border:1px solid #b9c4c9;background:#fbfcfc;padding:10px 14px;font-size:16px}
-.reading p{margin:0 0 8px}
-.q{margin:14px 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-size:15px}
+.q{margin:12px 0;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:15px}
 .q.ok{border-color:var(--good);background:#f1faf4}.q.no{border-color:var(--bad);background:#fdf3f3}
-.q .n{font:700 13px system-ui;color:var(--teal);margin-right:6px}
-input[type=text],textarea,select{font:15px system-ui,sans-serif;border:1px solid #8a959b;border-radius:4px;padding:6px 8px;max-width:100%}
+.n{font-weight:700;color:var(--teal);margin-left:6px}
+.sent{direction:ltr;text-align:left;font-family:"Noto Serif",Georgia,serif;font-size:16px;margin:4px 0}
+input[type=text],textarea,select{font:15px "Noto Sans",system-ui,sans-serif;border:1px solid #8a959b;border-radius:6px;padding:7px 9px;max-width:100%;direction:ltr;text-align:left}
 input[type=text]{width:100%;margin-top:6px}
-textarea{width:100%;min-height:64px;margin-top:6px}
-select{margin-top:6px}
-.opts label{display:inline-block;margin:6px 14px 0 0;font-family:system-ui;font-size:15px}
-.fb{font:14px system-ui,sans-serif;margin-top:8px;display:none}
-.q.ok .fb,.q.no .fb,.q.done .fb{display:block}
-.fb .a{color:var(--good);font-weight:700}
+textarea{width:100%;min-height:54px;margin-top:6px}
+select{margin-top:6px;direction:rtl}
+.opts{direction:ltr;text-align:left}
+.opts label{display:inline-block;margin:6px 8px 0 0;padding:6px 12px;border:1px solid #8a959b;border-radius:20px;cursor:pointer;font:15px "Noto Sans",system-ui,sans-serif}
+.opts input{display:none}
+.opts label:has(input:checked){background:var(--teal);color:#fff;border-color:var(--teal)}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.self{font:14px system-ui;margin-top:6px;display:none}
-.q.ok .self,.q.no .self,.q.done .self{display:block}
-.story li{margin:6px 0}
-.bar{margin-top:12px;display:flex;gap:10px;align-items:center;font-family:system-ui;font-size:14px}
-.sum td,.sum th{border:1px solid var(--line);padding:6px 10px;font:14px system-ui}
+.fb{font-size:14px;margin-top:6px;display:none}
+.q.ok .fb,.q.no .fb{display:block}
+.fb .a{color:var(--good);font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.tray,.pool{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;min-height:42px;padding:6px;border-radius:6px}
+.tray{border:2px dashed #8a959b;margin:6px 0;background:#fafcfc}
+.chip{font:16px "Noto Serif",Georgia,serif;background:var(--soft);border:1px solid var(--teal);border-radius:6px;padding:4px 10px;cursor:pointer;user-select:none}
+.chip:hover{background:#dfeceb}
+.chip.used{opacity:.25;pointer-events:none}
+.mini{font-size:13px;margin-top:4px}
+.self{font-size:14px;margin-top:6px;display:block}
 .sum{border-collapse:collapse;width:100%;margin-top:10px}
-.final{display:none;margin-top:14px;padding:14px;background:var(--soft);border-left:4px solid var(--teal);font:15px system-ui}
-@media print{header.top .btn{display:none}}
+.sum td,.sum th{border:1px solid var(--line);padding:6px 10px;font-size:14px;text-align:right}
+.final{margin-top:14px;padding:14px;background:var(--soft);border-right:4px solid var(--teal);font-size:15px}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><b>Find It, Fix It, Learn It · Week 1</b><span class="score">Score: <span id="total">0</span> / 85</span><button class="btn" onclick="resetAll()">Start over</button></div></header>
+<header class="top"><div class="in"><b>Find It, Fix It, Learn It</b><span class="score">Score: <span id="total">0</span> / 85</span><button class="btn" onclick="resetAll()">من الأول</button></div></header>
 <div class="wrap">
-<div class="kick">Friends · Season 1 · built from your own writing</div>
 <h1>Find It, Fix It, Learn It</h1>
-<p class="ar" style="color:var(--teal);margin:0">اختبار بيعلّمك — الأسبوع الأول</p>
-<p class="hint">Do one part at a time. Press <b>Check</b> at the end of each part: it marks what it can, shows the rule, and you mark the parts that need a human eye (reasons and your own sentences). Keep the rule card open. Part F is done with the card closed.</p>
+<p class="sub">اختبار بيعلّمك · الأسبوع الأول · Friends سيزون 1</p>
+<p class="hint">حل جزء جزء. التصحيح بيحصل لوحده أول ما تجاوب، ومعاه القاعدة. افتح كارت القواعد وانت بتحل.</p>
 
-<details class="cardwrap" id="cardwrap" open><summary>Rule card · <span class="ar">كارت القواعد</span> (click to close)</summary>
+<details class="cardwrap" id="cardwrap" open><summary>كارت القواعد · Rule card (اضغط للقفل)</summary>
 <div class="card">
   <div class="card-h"><span>Rule card &middot; <span class="ar" style="display:inline">كارت القواعد</span></span><span>keep this open while you work</span></div>
   <div class="card-body">
@@ -87,182 +88,179 @@ select{margin-top:6px}
 
 
 </details>
-
 <div id="app"></div>
 </div>
 <script>
 const $=s=>document.querySelector(s);
 const norm=t=>(t||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"“”]/g,' ').replace(/\s+/g,' ').trim();
-const has=(v,...opts)=>{v=' '+norm(v)+' ';return opts.some(o=>v.includes(' '+norm(o)+' '))};
+const has=(v,...o)=>{v=' '+norm(v)+' ';return o.some(x=>v.includes(' '+norm(x)+' '))};
+const S=JSON.parse(localStorage.getItem('fiflw1c')||'{}');
+const save=()=>localStorage.setItem('fiflw1c',JSON.stringify(S));
 const RULES=['R1','R2','R3','R4','R5','R6','R7','R8','R9'];
-const ruleSel=id=>`<select id="${id}"><option value="">rule?</option>${RULES.map(r=>`<option>${r}</option>`).join('')}</select>`;
-const state=JSON.parse(localStorage.getItem('fiflw1')||'{}');
-const scores={A:0,B:0,C:0,D:0,E:0,F:0};
+const ruleSel=id=>`<select id="${id}" data-k="${id}"><option value="">رقم القاعدة؟</option>${RULES.map(r=>`<option>${r}</option>`).join('')}</select>`;
 const MAX={A:14,B:24,C:20,D:12,E:10,F:5};
-function save(){localStorage.setItem('fiflw1',JSON.stringify(state))}
-function upd(){const t=Object.values(scores).reduce((a,b)=>a+b,0);$('#total').textContent=t;}
-function resetAll(){if(confirm('Delete all your answers?')){localStorage.removeItem('fiflw1');location.reload()}}
-function mark(el,ok){el.classList.remove('ok','no','done');el.classList.add(ok===null?'done':ok?'ok':'no')}
-function sec(letter,title,pts,hint){return `<div class="sec"><span class="num">${letter}</span><h2>${title}</h2><span class="pts">${pts}</span></div><p class="hint">${hint}</p>`}
+const sec=(L,t,p,h)=>`<div class="sec"><span class="num">${L}</span><h2>${t}</h2><span class="pts">${p}</span></div><p class="hint">${h}</p>`;
 let html='';
 
-/* ---------- A ---------- */
-html+=sec('A','Reading: what changed this month','14 points','Read the text twice: once fast, once slowly. Every answer is inside the text.');
-html+=`<div class="reading">
-  <p>Three months ago I started watching <i>Teen Wolf</i> with English subtitles. Every day I watched three episodes, and then I wrote a short summary of them. My teacher read the summary and we corrected the mistakes together. That routine worked well: my writing became faster, and I learned a lot of new words.</p>
-  <p>Last week we finished the last season, so we changed the plan. Now I am watching <i>Friends</i>. The episodes are shorter, about twenty minutes, and the language is easier. The show was made in the 1990s, but the situations are still funny: a new job, a bad date, a friend who never pays for coffee.</p>
-  <p>While I was watching the last episode, I noticed something: I understood almost everything without the subtitles. I still write, but only five sentences about each episode. My teacher also chose a new exercise: one test every week, and the test is built from my own mistakes. He says my mistakes are the best material for the next lesson.</p>
-</div>`;
+/* ---- A: رتّب الكلمات ---- */
 const A=[
- {t:'She watched Teen Wolf without subtitles.',type:'tf',ans:false,fix:['subtitles'],model:'False. She watched Teen Wolf <b>with English subtitles</b>.'},
- {t:'The Friends episodes are longer than the Teen Wolf episodes.',type:'tf',ans:false,fix:['shorter'],model:'False. The Friends episodes are <b>shorter</b>, about twenty minutes.'},
- {t:'Why did they change the plan?',type:'txt',re:v=>has(v,'finished','finish','last season','the end','ended'),model:'Because they finished the last season of Teen Wolf.'},
- {t:'How many sentences does she write about each Friends episode now?',type:'txt',re:v=>/\b(five|5)\b/.test(norm(v)),model:'Five sentences.'},
- {t:'Find one word in the text that means a thing you do regularly, in the same way every time.',type:'txt',re:v=>norm(v)==='routine',model:'routine',pts:2},
- {t:'Copy one sentence from the text that is in the passive.',type:'txt',re:v=>/show was made in the 1990s|test is built from my own mistakes/.test(norm(v)),model:'"The show was made in the 1990s." or "the test is built from my own mistakes."'},
- {t:'What does her teacher say about her mistakes?',type:'txt',re:v=>has(v,'best material')||/best material|next lesson/.test(norm(v)),model:'He says her mistakes are the best material for the next lesson.'},
+ 'While Monica was cooking, Rachel arrived.',
+ 'The song was written by Phoebe.',
+ 'Chandler was telling a joke when Monica came in.',
+ "They didn't find any answers.",
+ 'Who broke the sofa?',
+ 'The coffee was spilled by Joey.',
+ 'The letter was hidden for a long time.'
 ];
-A.forEach((q,i)=>{
- const id='A'+i;
- let inner=`<span class="n">${i+1}.</span>${q.t}`;
- if(q.type==='tf'){inner+=`<div class="opts"><label><input type="radio" name="${id}" value="t"> True</label><label><input type="radio" name="${id}" value="f"> False</label></div><input type="text" id="${id}c" placeholder="If false, correct it (write the right words)">`}
- else inner+=`<input type="text" id="${id}">`;
- inner+=`<div class="fb" id="${id}fb"></div>`;
- html+=`<div class="q" id="q${id}">${inner}</div>`;
-});
-html+=`<div class="bar"><button class="btn" onclick="checkA()">Check part A</button><span id="sA"></span></div>`;
+const shuffle=(a,seed)=>{a=a.slice();let s=seed*9301+49297;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+html+=sec('A','رتّب الكلمات','14 درجة','اضغط على الكلمات بالترتيب عشان تكوّن الجملة الصح. اضغط على كلمة في الخط المنقط عشان ترجعها.');
+A.forEach((s,i)=>{const w=s.split(' ');html+=`<div class="q" id="qA${i}"><span class="n">${i+1}</span><div class="tray" id="tA${i}"></div><div class="pool" id="pA${i}"></div><div class="mini"><button class="btn dark" onclick="clrA(${i})">امسح</button></div><div class="fb" id="fA${i}"></div></div>`});
 
-/* ---------- B ---------- */
+/* ---- B ---- */
 const BS=[
  ['Last week I started watching Friends again from the first season.',null],
  ['In the first episode, Rachel arrives at Central Perk in a wedding dress.',null],
  ['Monica was cooking in her apartment when Rachel walked in and started to cry.',null],
- ['All the friends was sitting on the orange sofa when Phoebe started to sing.',['were sitting'],'R6','Plural subject, so <i>were</i>.'],
- ['Chandler was scared from the song and made a joke about it.',['scared of'],'R7','Fixed pair: scared <b>of</b> something.'],
- ['Joey wanted to eat every sandwiches in the coffee shop.',['every sandwich','all the sandwiches'],'R6','<i>Every</i> takes one thing: every sandwich.'],
- ['Ross tried to find a solve for his problem with Rachel.',['a solution','solution'],'R9','Solve is the verb; after <i>a</i> you need the noun.'],
- ['He felt into a trap when he told her the truth.',['fell into'],'R4','fall / fell / fallen. Felt is from feel.'],
- ['The truth it was hidden for a long time.',['the truth was hidden'],'R6','Two subjects in one sentence. Pick one.'],
- ["His friends don't found out until the last episode.",["didn't find","did not find"],'R5','Past negative = didn\'t + base verb.'],
- ['Phoebe tried to learn Joey a new song.',['teach joey'],'R9','The teacher teaches; the student learns.'],
- ['Rachel tried to contact with her old friends from high school.',['contact her'],'R7','Contact takes no preposition.'],
- ['Monica told her: "If you will call him, he will come back."',['if you call him'],'R1','After <i>if</i>, use the present, not will.'],
- ["At the end of the first season, Ross's son was naming Ben.",['was named ben','was named'],'R3','The son received the name: passive, was + 3rd form (named).'],
- ['Chandler wanted to take revenge from Joey for the joke.',['revenge on'],'R7','Fixed pair: take revenge <b>on</b> somebody.'],
+ ['All the friends was sitting on the orange sofa when Phoebe started to sing.',['were sitting'],'R6','الفاعل جمع، يبقى were'],
+ ['Chandler was scared from the song and made a joke about it.',['scared of'],'R7','الصح scared of'],
+ ['Joey wanted to eat every sandwiches in the coffee shop.',['every sandwich','all the sandwiches'],'R6','بعد every بنستخدم مفرد'],
+ ['Ross tried to find a solve for his problem with Rachel.',['a solution','solution'],'R9','solve فعل، وهنا محتاجين اسم: solution'],
+ ['He felt into a trap when he told her the truth.',['fell into'],'R4','fell هو ماضي fall. felt من feel'],
+ ['The truth it was hidden for a long time.',['the truth was hidden'],'R6','فاعل واحد بس: the truth'],
+ ["His friends don't found out until the last episode.",["didn't find","did not find"],'R5','didn\'t + الفعل العادي'],
+ ['Phoebe tried to learn Joey a new song.',['teach joey'],'R9','teach = يعلّم، learn = يتعلّم'],
+ ['Rachel tried to contact with her old friends from high school.',['contact her'],'R7','contact من غير حرف جر'],
+ ['Monica told her: "If you will call him, he will come back."',['if you call him'],'R1','بعد if بنستخدم المضارع، مش will'],
+ ["At the end of the first season, Ross's son was naming Ben.",['was named ben','was named'],'R3','مبني للمجهول: was + named'],
+ ['Chandler wanted to take revenge from Joey for the joke.',['revenge on'],'R7','الصح revenge on'],
 ];
-html+=sec('B','Find the twelve mistakes','24 points','This story has twelve mistakes, all of them yours. Three sentences are already correct. For a mistake: write the corrected words and choose the rule. For a correct sentence: tick the box.');
-html+='<ol class="story" style="padding:0;list-style:none">';
-BS.forEach((s,i)=>{
- html+=`<li class="q" id="qB${i}"><span class="n">${i+1}.</span>${s[0]}
- <div class="row"><input type="text" id="B${i}c" placeholder="correct words (leave empty if the sentence is correct)"><div style="flex:0 0 130px">${ruleSel('B'+i+'r')}</div></div>
- <label style="font:14px system-ui;display:block;margin-top:6px"><input type="checkbox" id="B${i}ok"> This sentence is already correct</label>
- <div class="fb" id="B${i}fb"></div></li>`});
-html+='</ol>';
-html+=`<div class="bar"><button class="btn" onclick="checkB()">Check part B</button><span id="sB"></span></div>`;
+html+=sec('B','لاقي الغلطات','24 درجة','القصة فيها 15 جملة: 12 جملة فيها غلطة، و3 جمل صح. للجملة الغلط: اكتب الكلمات الصح واختار القاعدة. للجملة الصح: علّم عليها.');
+BS.forEach((b,i)=>{html+=`<div class="q" id="qB${i}"><span class="n">${i+1}</span><div class="sent">${b[0]}</div>
+ <div class="row"><input type="text" id="B${i}c" data-k="B${i}c" placeholder="الكلمات الصح"><div style="flex:0 0 150px">${ruleSel('B'+i+'r')}</div></div>
+ <label class="self"><input type="checkbox" id="B${i}ok" data-k="B${i}ok"> الجملة دي صح</label><div class="fb" id="fB${i}"></div></div>`});
 
-/* ---------- C ---------- */
+/* ---- C ---- */
 const C=[
- ['While Monica ___ dinner, Rachel arrived.',['cooked','was cooking','was cooked'],1,'R2','The longer action in the background; <i>arrived</i> interrupts it.'],
- ['Joey ___ by a big dog in the street.',['attacked','was attacking','was attacked'],2,'R3','The dog did it to him, so passive. <i>Was attacking</i> would mean Joey attacked the dog.'],
- ['The truth ___ for a long time.',['was hidden','were hidden','was hid'],0,'R3','The truth is singular, and <i>hidden</i> is the 3rd form, not <i>hid</i>.'],
- ['___ the first episode?',['Who wrote','Who\'s wrote','Who did wrote'],0,'R5','When <i>who</i> is the subject there is no auxiliary.'],
- ['They ___ any answers.',["don't found","didn't found","didn't find"],2,'R5','After <i>didn\'t</i>, the base verb.'],
- ['The song was written ___ Phoebe.',['by','with','in'],0,'R7','The person who did the action: written <b>by</b> Phoebe.'],
- ['No one could understand ___ words.',['her','its',"it's"],1,'R8','A song is a thing. <i>It\'s</i> = it is.'],
- ['Phoebe tried to ___ Joey how to play.',['learn','teach','study'],1,'R9','Phoebe knows; Joey learns.'],
- ['He sent a ___ to his old friend.',['massage','message','messag'],1,'R9','A message is sent; a massage is for your back.'],
- ['My uncle is a car ___; he sells old cars.',['sales','dealer','shop'],1,'R9','A person who sells: a car dealer.'],
+ ['While Monica ___ dinner, Rachel arrived.',['cooked','was cooking','was cooked'],1,'R2','الحدث الأطول في الخلفية'],
+ ['Joey ___ by a big dog in the street.',['attacked','was attacking','was attacked'],2,'R3','الكلب هو اللي عمل الفعل: مبني للمجهول'],
+ ['The truth ___ for a long time.',['was hidden','were hidden','was hid'],0,'R3','hidden هو التصريف التالت'],
+ ['___ the first episode?',['Who wrote','Who\'s wrote','Who did wrote'],0,'R5','Who هو الفاعل، من غير did'],
+ ['They ___ any answers.',["don't found","didn't found","didn't find"],2,'R5','didn\'t + الفعل العادي'],
+ ['The song was written ___ Phoebe.',['by','with','in'],0,'R7','by = اللي عمل الفعل'],
+ ['No one could understand ___ words.',['her','its',"it's"],1,'R8','الأغنية شيء، يبقى its'],
+ ['Phoebe tried to ___ Joey how to play.',['learn','teach','study'],1,'R9','teach = يعلّم'],
+ ['He sent a ___ to his old friend.',['massage','message','messag'],1,'R9','message = رسالة'],
+ ['My uncle is a car ___; he sells old cars.',['sales','dealer','shop'],1,'R9','dealer = تاجر'],
 ];
-html+=sec('C','Choose, then say why','20 points','Pick a, b or c and write the reason in your own words. The reason is marked by you: after checking, read the answer and tick the box if your reason matched.');
-C.forEach((c,i)=>{
- html+=`<div class="q" id="qC${i}"><span class="n">${i+1}.</span>${c[0].replace('___','<b>_____</b>')}
- <div class="opts">${c[1].map((o,j)=>`<label><input type="radio" name="C${i}" value="${j}"> ${'abc'[j]}) ${o}</label>`).join('')}</div>
- <textarea id="C${i}w" placeholder="Why? (your own words)" style="min-height:44px"></textarea>
- <div class="fb" id="C${i}fb"></div>
- <label class="self"><input type="checkbox" id="C${i}s"> My reason matched the rule (+1)</label></div>`});
-html+=`<div class="bar"><button class="btn" onclick="checkC()">Check part C</button><span id="sC"></span></div>`;
+html+=sec('C','اختار واكتب القاعدة','20 درجة','اختار الإجابة الصح (درجة)، وبعدها اختار رقم القاعدة اللي ورا الإجابة (درجة).');
+C.forEach((c,i)=>{html+=`<div class="q" id="qC${i}"><span class="n">${i+1}</span><div class="sent">${c[0].replace('___','<b>_____</b>')}</div>
+ <div class="opts">${c[1].map((o,j)=>`<label><input type="radio" name="C${i}" value="${j}" data-k="C${i}"> ${o}</label>`).join('')}</div>${ruleSel('C'+i+'r')}<div class="fb" id="fC${i}"></div></div>`});
 
-/* ---------- D ---------- */
+/* ---- D ---- */
 const D=[
- ['The two new werewolves were surrendered themselves to stop the war.',['surrendered themselves','gave themselves up'],'R3','They did the action, so no passive.',v=>!has(v,'were surrendered')],
- ['Deucalion tried to learn Scott and Malia how they fight.',['teach scott and malia how to fight'],'R9','Two changes: <i>teach</i>, and <i>how to fight</i>.'],
- ['They hit and tortures him.',['hit him and tortured him'],'R1','Both verbs in the past. Hit does not change.'],
- ["It's look like a book from another world.",['it looks like','it is like'],'R1','One verb slot.'],
- ['Chris tried to find a solve outside the station.',['find a solution'],'R9','Solve = verb, solution = noun.'],
- ['She wanted to take revenge from Scott.',['revenge on scott'],'R7','Fixed pair: revenge on.'],
+ ['The two new werewolves were surrendered themselves to stop the war.',['surrendered themselves','gave themselves up'],'R3','هما اللي عملوا الفعل: مش مبني للمجهول',v=>!has(v,'were surrendered')],
+ ['Deucalion tried to learn Scott and Malia how they fight.',['teach scott and malia how to fight'],'R9','teach + how to fight'],
+ ['They hit and tortures him.',['hit him and tortured him'],'R1','الفعلين في الماضي'],
+ ["It's look like a book from another world.",['it looks like','it is like'],'R1','فعل واحد بس'],
+ ['Chris tried to find a solve outside the station.',['find a solution'],'R9','solution هو الاسم'],
+ ['She wanted to take revenge from Scott.',['revenge on scott'],'R7','الصح revenge on'],
 ];
-html+=sec('D','Your own sentences, one more time','12 points','You wrote these about Teen Wolf. The show is finished; the mistakes are still yours. Write the fixed sentence and choose the rule.');
-D.forEach((d,i)=>{html+=`<div class="q" id="qD${i}"><span class="n">${i+1}.</span>${d[0]}<div class="row"><input type="text" id="D${i}c" placeholder="write the fixed sentence"><div style="flex:0 0 130px">${ruleSel('D'+i+'r')}</div></div><div class="fb" id="D${i}fb"></div></div>`});
-html+=`<div class="bar"><button class="btn" onclick="checkD()">Check part D</button><span id="sD"></span></div>`;
+html+=sec('D','جملك إنتِ','12 درجة','دي جمل كتبتيها زمان عن Teen Wolf. اكتب الجملة صح واختار القاعدة.');
+D.forEach((d,i)=>{html+=`<div class="q" id="qD${i}"><span class="n">${i+1}</span><div class="sent">${d[0]}</div><div class="row"><input type="text" id="D${i}c" data-k="D${i}c" placeholder="الجملة الصح"><div style="flex:0 0 150px">${ruleSel('D'+i+'r')}</div></div><div class="fb" id="fD${i}"></div></div>`});
 
-/* ---------- E ---------- */
+/* ---- E ---- */
 const E=[
- ['One sentence with <b>while</b>: past continuous + past simple. (R2)',v=>/\bwhile\b/.test(norm(v))&&/\b(was|were)\s+\w+ing\b/.test(norm(v))],
- ['One sentence in the <b>passive, with by</b>. (R3)',v=>/\b(was|were)\s+\w+(ed|en|n|t|d)\b.*\bby\b/.test(norm(v))],
- ['One sentence with <b>fell, hidden or shot</b>. (R4)',v=>/\b(fell|hidden|shot)\b/.test(norm(v))],
- ["One negative sentence with <b>didn't</b>. (R5)",v=>/\b(didn't|did not)\s+\w+/.test(norm(v))],
- ['One sentence about a thing (a sofa, a song, a letter) using <b>its</b> or <b>it</b>. (R8)',v=>/\b(its|it)\b/.test(norm(v))],
+ ['جملة فيها <b class="en">while</b>: past continuous + past simple (R2)',v=>/\bwhile\b/.test(norm(v))&&/\b(was|were)\s+\w+ing\b/.test(norm(v))],
+ ['جملة مبني للمجهول مع <b class="en">by</b> (R3)',v=>/\b(was|were)\s+\w+(ed|en|n|t|d)\b.*\bby\b/.test(norm(v))],
+ ['جملة فيها <b class="en">fell</b> أو <b class="en">hidden</b> أو <b class="en">shot</b> (R4)',v=>/\b(fell|hidden|shot)\b/.test(norm(v))],
+ ['جملة نفي بـ <b class="en">didn\'t</b> (R5)',v=>/\b(didn't|did not)\s+\w+/.test(norm(v))],
+ ['جملة عن شيء (كنبة، أغنية، جواب) فيها <b class="en">its</b> أو <b class="en">it</b> (R8)',v=>/\b(its|it)\b/.test(norm(v))],
 ];
-html+=sec('E','Now you write','10 points','Five sentences about the last Friends episode you watched (season 1 only). Every sentence has a job. The computer checks the job; you check the grammar with the rule card.');
-E.forEach((e,i)=>{html+=`<div class="q" id="qE${i}"><span class="n">${i+1}.</span>${e[0]}<textarea id="E${i}w" style="min-height:48px"></textarea><div class="fb" id="E${i}fb"></div><label class="self"><input type="checkbox" id="E${i}s"> My grammar is accurate (+1)</label></div>`});
-html+=`<div class="bar"><button class="btn" onclick="checkE()">Check part E</button><span id="sE"></span></div>`;
-html+=`<div class="final" id="modelE"></div>`;
+html+=sec('E','اكتبي','10 درجات','5 جمل عن آخر حلقة من Friends شفتيها (سيزون 1). كل جملة ليها مهمة. الكمبيوتر بيشوف المهمة (درجة)، وإنتِ تتأكدي من القواعد وتعلّمي (درجة).');
+E.forEach((e,i)=>{html+=`<div class="q" id="qE${i}"><span class="n">${i+1}</span>${e[0]}<textarea id="E${i}w" data-k="E${i}w"></textarea><div class="fb" id="fE${i}"></div><label class="self"><input type="checkbox" id="E${i}s" data-k="E${i}s"> القواعد عندي صح (+1)</label></div>`});
 
-/* ---------- F ---------- */
-html+=sec('F','Second chance','5 points','<b>Close the rule card first</b> (click its title). Same rules, new sentences. If you get one wrong, that is the rule to review.');
-html+=`<div class="bar"><button class="btn alt" onclick="document.getElementById('cardwrap').open=false;window.scrollTo({top:0,behavior:'smooth'})">Close the card and go up</button></div>`;
+/* ---- F ---- */
 const F=[
- ['While Phoebe <input type="text" id="F0a" style="width:150px" placeholder="(sing)">, a man <input type="text" id="F0b" style="width:150px" placeholder="(walk)"> into the coffee shop.'],
- ['The apartment <input type="text" id="F1a" style="width:200px" placeholder="(clean)"> before the party.'],
- ['<input type="text" id="F2a" style="width:200px" placeholder="(Who / break)"> the sofa?'],
- ['They <input type="text" id="F3a" style="width:200px" placeholder="(not / watch)"> the last episode.'],
- ['Phoebe tried to ___ Joey a new song. <span class="opts"><label><input type="radio" name="F4" value="learn"> learn</label><label><input type="radio" name="F4" value="teach"> teach</label></span>'],
+ ['While Phoebe ___, a man walked into the coffee shop.',['sang','was singing','was sung'],1,'R2'],
+ ['The apartment ___ before the party.',['cleaned','was cleaning','was cleaned'],2,'R3'],
+ ['___ the sofa?',['Who broke','Who did broke',"Who's broke"],0,'R5'],
+ ['They ___ the last episode.',["didn't watched","didn't watch","don't watched"],1,'R5'],
+ ['Phoebe tried to ___ Joey a new song.',['learn','teach'],1,'R9'],
 ];
-F.forEach((f,i)=>{html+=`<div class="q" id="qF${i}"><span class="n">${i+1}.</span>${f[0]}<div class="fb" id="F${i}fb"></div></div>`});
-html+=`<div class="bar"><button class="btn" onclick="checkF()">Check part F</button><span id="sF"></span></div>`;
+html+=sec('F','تحدي أخير','5 درجات','من غير كارت القواعد: اضغط على الزرار وقفله. اختار الإجابة الصح بس.');
+html+=`<div class="mini"><button class="btn dark" onclick="document.getElementById('cardwrap').open=false;window.scrollTo({top:0,behavior:'smooth'})">اقفل الكارت</button></div>`;
+F.forEach((f,i)=>{html+=`<div class="q" id="qF${i}"><span class="n">${i+1}</span><div class="sent">${f[0].replace('___','<b>_____</b>')}</div><div class="opts">${f[1].map((o,j)=>`<label><input type="radio" name="F${i}" value="${j}" data-k="F${i}"> ${o}</label>`).join('')}</div><div class="fb" id="fF${i}"></div></div>`});
 
-/* ---------- Summary ---------- */
-html+=sec('✓','Your scoreboard','85 points','');
-html+=`<table class="sum"><tr><th>Part</th><th>Score</th><th>Rule I got wrong most</th></tr>${'ABCDEF'.split('').map(l=>`<tr><td>${l}</td><td id="sum${l}">0 / ${MAX[l]}</td><td id="miss${l}"></td></tr>`).join('')}</table>
-<div class="final" id="final"></div>
-<h3 style="font-family:system-ui">Three rules I still mix up, in my own words</h3><textarea id="mix" style="min-height:90px"></textarea>`;
+/* ---- scoreboard ---- */
+html+=sec('✓','النتيجة','85 درجة','');
+html+=`<table class="sum"><tr><th>الجزء</th><th>الدرجة</th><th>القواعد اللي غلطتي فيها</th></tr>${'ABCDEF'.split('').map(l=>`<tr><td>${l}</td><td id="sum${l}">0 / ${MAX[l]}</td><td id="miss${l}"></td></tr>`).join('')}</table><div class="final" id="final"></div>`;
 $('#app').innerHTML=html;
 
-/* ---------- logic ---------- */
-const missed={};
-function setPart(L,s,m){scores[L]=s;$('#s'+L).innerHTML=`<b>${s} / ${MAX[L]}</b>`;$('#sum'+L).textContent=`${s} / ${MAX[L]}`;$('#miss'+L).textContent=[...new Set(m)].join(', ')||'none';upd();finish()}
-function finish(){const n=Object.keys(scoresDone).length;if(n<6)return;const t=Object.values(scores).reduce((a,b)=>a+b,0);const f=$('#final');f.style.display='block';f.innerHTML=t>=70?`<b>${t} / 85.</b> You are ready for longer texts and the past perfect.`:t>=55?`<b>${t} / 85.</b> Same level next week, new texts. Review the rules in the last column.`:`<b>${t} / 85.</b> Keep these rules for two more weeks. Start with the rules in the last column.`}
-const scoresDone={};
-function checkA(){let s=0;A.forEach((q,i)=>{const id='A'+i,box=$('#q'+id),fb=$('#'+id+'fb');let p=0,ok=false;
- if(q.type==='tf'){const v=(document.querySelector(`input[name=${id}]:checked`)||{}).value;const isF=v==='f';if(v&&((v==='f')===(q.ans===false)))p++;const c=$('#'+id+'c').value;if(p&&has(c,...q.fix))p++;ok=p===2}
- else{const v=$('#'+id).value;ok=q.re(v);p=ok?2:0}
- s+=p;mark(box,ok);fb.innerHTML=(ok?'<span class="a">Correct.</span> ':'<span style="color:var(--bad)">Not yet.</span> ')+'Answer: '+q.model});
- scoresDone.A=1;setPart('A',s,[])}
-function checkB(){let s=0,m=[];BS.forEach((b,i)=>{const box=$('#qB'+i),fb=$('#B'+i+'fb'),c=$('#B'+i+'c').value,r=$('#B'+i+'r').value,okbox=$('#B'+i+'ok').checked;
- if(!b[1]){const good=okbox&&!c.trim();mark(box,good);fb.innerHTML=good?'<span class="a">Correct: this sentence was already right.</span>':'This sentence was already correct. Do not change it.';return}
- let p=0;const fixok=has(c,...b[1]);if(fixok)p++;if(r===b[2])p++;else m.push(b[2]);s+=p;mark(box,p===2);
- fb.innerHTML=`${p===2?'<span class="a">Correct.</span> ':''}Fix: <span class="a">${b[1][0]}</span> · Rule <b>${b[2]}</b>. ${b[3]}`});
- scoresDone.B=1;setPart('B',s,m)}
-function checkC(){let s=0,m=[];C.forEach((c,i)=>{const sel=(document.querySelector(`input[name=C${i}]:checked`)||{}).value;const ok=sel!==undefined&&+sel===c[2];if(ok)s++;else m.push(c[3]);if($('#C'+i+'s').checked)s++;mark($('#qC'+i),ok);$('#C'+i+'fb').innerHTML=`${ok?'<span class="a">Correct.</span> ':''}Answer: <span class="a">${c[1][c[2]]}</span> · Rule <b>${c[3]}</b>. ${c[4]}`});
- scoresDone.C=1;setPart('C',Math.min(s,20),m)}
-function checkD(){let s=0,m=[];D.forEach((d,i)=>{const c=$('#D'+i+'c').value,r=$('#D'+i+'r').value;let ok=has(c,...d[1]);if(d[4]&&!d[4](c))ok=false;let p=0;if(ok)p++;if(r===d[2])p++;else m.push(d[2]);s+=p;mark($('#qD'+i),p===2);$('#D'+i+'fb').innerHTML=`${p===2?'<span class="a">Correct.</span> ':''}Fixed: <span class="a">${d[1][0]}</span> · Rule <b>${d[2]}</b>. ${d[3]}`});
- scoresDone.D=1;setPart('D',s,m)}
-function checkE(){let s=0,m=[];E.forEach((e,i)=>{const v=$('#E'+i+'w').value;const ok=e[1](v);if(ok)s++;else m.push(['R2','R3','R4','R5','R8'][i]);if($('#E'+i+'s').checked&&ok)s++;mark($('#qE'+i),ok);$('#E'+i+'fb').innerHTML=ok?'<span class="a">The job is done.</span> Now check your grammar with the card, then tick the box.':'The sentence does not do the job yet. Read the instruction again and try another sentence.'});
- const f=$('#modelE');f.style.display='block';f.innerHTML='<b>A model answer, to compare after you wrote yours:</b><br>While Monica was cooking dinner, Rachel walked into the apartment with a letter. The letter was written by her old boyfriend, and nobody wanted to read it. Joey fell asleep on the sofa after two minutes. Phoebe didn\'t understand the joke, so Chandler explained it again. Central Perk is famous for its orange sofa.';
- scoresDone.E=1;setPart('E',Math.min(s,10),m)}
-function checkF(){let s=0,m=[];const chk=(i,ok,rule,ans)=>{if(ok)s++;else m.push(rule);mark($('#qF'+i),ok);$('#F'+i+'fb').innerHTML=(ok?'<span class="a">Correct.</span> ':'')+`Answer: <span class="a">${ans}</span> · Rule <b>${rule}</b>`};
- chk(0,has($('#F0a').value,'was singing')&&has($('#F0b').value,'walked'),'R2','was singing / walked');
- chk(1,has($('#F1a').value,'was cleaned'),'R3','was cleaned');
- chk(2,has($('#F2a').value,'who broke'),'R5','Who broke');
- chk(3,has($('#F3a').value,"didn't watch",'did not watch'),'R5',"didn't watch");
- chk(4,((document.querySelector('input[name=F4]:checked')||{}).value)==='teach','R9','teach');
- scoresDone.F=1;setPart('F',s,m)}
-/* persist inputs */
-document.querySelectorAll('input[type=text],textarea,select,input[type=radio],input[type=checkbox]').forEach(el=>{
- const k=el.id||(el.name+'|'+el.value);
- if(el.type==='radio'||el.type==='checkbox'){if(state[k])el.checked=true;el.addEventListener('change',()=>{state[k]=el.checked;if(el.type==='radio')document.querySelectorAll(`input[name=${el.name}]`).forEach(r=>state[r.name+'|'+r.value]=r.checked);save()})}
- else{if(state[k]!==undefined)el.value=state[k];el.addEventListener('input',()=>{state[k]=el.value;save()})}
+/* ---- A widgets ---- */
+const AW=A.map(s=>s.split(' '));
+const ORD=AW.map((w,i)=>{let o=shuffle(w.map((_,k)=>k),i+3);if(o.every((v,k)=>v===k))o.reverse();return o});
+function renderA(i){
+ const ch=S['A'+i]||[];
+ $('#tA'+i).innerHTML=ch.map((k,p)=>`<span class="chip" onclick="popA(${i},${p})">${AW[i][k]}</span>`).join('');
+ $('#pA'+i).innerHTML=ORD[i].map(k=>`<span class="chip ${ch.includes(k)?'used':''}" onclick="pushA(${i},${k})">${AW[i][k]}</span>`).join('');
+}
+function pushA(i,k){S['A'+i]=[...(S['A'+i]||[]),k];save();renderA(i);grade()}
+function popA(i,p){const a=[...(S['A'+i]||[])];a.splice(p,1);S['A'+i]=a;save();renderA(i);grade()}
+function clrA(i){S['A'+i]=[];save();renderA(i);grade()}
+A.forEach((_,i)=>renderA(i));
+
+/* ---- grading (live, from saved state) ---- */
+const val=id=>{const e=document.getElementById(id);return e?e.value:''};
+const mark=(id,ok)=>{const b=$('#'+id);b.classList.remove('ok','no');if(ok!==null)b.classList.add(ok?'ok':'no')};
+const T=(ok)=>ok?'<b style="color:var(--good)">✓ صح</b> ':'<b style="color:var(--bad)">✗ لسه</b> ';
+function grade(){
+ const sc={A:0,B:0,C:0,D:0,E:0,F:0},miss={A:[],B:[],C:[],D:[],E:[],F:[]};
+ // A
+ A.forEach((s,i)=>{const ch=S['A'+i]||[],n=AW[i].length;
+  if(ch.length<n){mark('qA'+i,null);$('#fA'+i).innerHTML='';return}
+  const ok=norm(ch.map(k=>AW[i][k]).join(' '))===norm(s);if(ok)sc.A+=2;mark('qA'+i,ok);
+  $('#fA'+i).innerHTML=T(ok)+(ok?'':'الجملة الصح: <span class="a">'+s+'</span>')});
+ // B
+ BS.forEach((b,i)=>{const c=val('B'+i+'c').trim(),r=val('B'+i+'r'),okb=document.getElementById('B'+i+'ok').checked,f=$('#fB'+i);
+  if(!c&&!r&&!okb){mark('qB'+i,null);f.innerHTML='';return}
+  if(!b[1]){const g=okb&&!c;mark('qB'+i,g);f.innerHTML=g?T(true)+'الجملة دي كانت صح من الأول':T(false)+'الجملة دي صح، ماتغيّرهاش'; return}
+  if(!c||!r){mark('qB'+i,null);f.innerHTML='';return}
+  let p=0;const fx=!okb&&has(c,...b[1]);if(fx)p++;if(r===b[2])p++;else miss.B.push(b[2]);sc.B+=p;mark('qB'+i,p===2);
+  f.innerHTML=T(p===2)+`الصح: <span class="a">${b[1][0]}</span> · قاعدة <b>${b[2]}</b> · ${b[3]}`});
+ // C
+ C.forEach((c,i)=>{const sel=S['C'+i],r=val('C'+i+'r'),f=$('#fC'+i);
+  if(sel===undefined||!r){mark('qC'+i,null);f.innerHTML='';return}
+  const a=+sel===c[2],rr=r===c[3];if(a)sc.C++;if(rr)sc.C++;else miss.C.push(c[3]);mark('qC'+i,a&&rr);
+  f.innerHTML=T(a&&rr)+`الصح: <span class="a">${c[1][c[2]]}</span> · قاعدة <b>${c[3]}</b> · ${c[4]}`});
+ // D
+ D.forEach((d,i)=>{const c=val('D'+i+'c').trim(),r=val('D'+i+'r'),f=$('#fD'+i);
+  if(!c||!r){mark('qD'+i,null);f.innerHTML='';return}
+  let ok=has(c,...d[1]);if(d[4]&&!d[4](c))ok=false;let p=0;if(ok)p++;if(r===d[2])p++;else miss.D.push(d[2]);sc.D+=p;mark('qD'+i,p===2);
+  f.innerHTML=T(p===2)+`الصح: <span class="a">${d[1][0]}</span> · قاعدة <b>${d[2]}</b> · ${d[3]}`});
+ // E
+ E.forEach((e,i)=>{const v=val('E'+i+'w').trim(),f=$('#fE'+i);
+  if(!v){mark('qE'+i,null);f.innerHTML='';return}
+  const ok=e[1](v);if(ok){sc.E++;if(document.getElementById('E'+i+'s').checked)sc.E++}else miss.E.push(['R2','R3','R4','R5','R8'][i]);
+  mark('qE'+i,ok);f.innerHTML=ok?T(true)+'المهمة اتعملت. راجعي القواعد وعلّمي على المربع.':T(false)+'الجملة لسه ماعملتش المهمة. جرّبي جملة تانية.'});
+ // F
+ F.forEach((q,i)=>{const sel=S['F'+i],f=$('#fF'+i);
+  if(sel===undefined){mark('qF'+i,null);f.innerHTML='';return}
+  const ok=+sel===q[2];if(ok)sc.F++;else miss.F.push(q[3]);mark('qF'+i,ok);
+  f.innerHTML=T(ok)+`الصح: <span class="a">${q[1][q[2]]}</span> · قاعدة <b>${q[3]}</b>`});
+ let t=0;for(const L in sc){t+=sc[L];$('#sum'+L).textContent=sc[L]+' / '+MAX[L];$('#miss'+L).textContent=[...new Set(miss[L])].join(', ')||'-'}
+ $('#total').textContent=t;
+ $('#final').innerHTML=t>=70?`<b>${t} / 85</b>: جاهزة لنصوص أطول والـ past perfect.`:t>=55?`<b>${t} / 85</b>: نفس المستوى الأسبوع الجاي، بنصوص جديدة.`:`<b>${t} / 85</b>: كمّلي نفس القواعد أسبوعين، وابدئي بالقواعد اللي في الجدول.`;
+ window.__sc=sc;
+}
+/* ---- persist + live events ---- */
+document.querySelectorAll('[data-k]').forEach(el=>{
+ const k=el.dataset.k;
+ if(el.type==='radio'){if(S[k]!==undefined&&+S[k]===+el.value)el.checked=true;el.addEventListener('change',()=>{S[k]=+el.value;save();grade()})}
+ else if(el.type==='checkbox'){if(S[k])el.checked=true;el.addEventListener('change',()=>{S[k]=el.checked;save();grade()})}
+ else{if(S[k]!==undefined)el.value=S[k];let tm;const h=()=>{S[k]=el.value;save();grade()};el.addEventListener('change',h);el.addEventListener('input',()=>{S[k]=el.value;save();clearTimeout(tm);tm=setTimeout(grade,900)})}
 });
+function resetAll(){if(confirm('تمسحي كل إجاباتك؟')){localStorage.removeItem('fiflw1c');location.reload()}}
+grade();
 </script>
 </body>
 </html>
