@@ -64,7 +64,7 @@ select{margin-top:6px;direction:rtl}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><b>Find It, Fix It, Learn It</b><span class="score">Score: <span id="total">0</span> / 91</span><button class="btn" onclick="resetAll()">من الأول</button></div></header>
+<header class="top"><div class="in"><b>Find It, Fix It, Learn It</b><span class="score">Score: <span id="total">0</span> / 100</span><button class="btn" onclick="resetAll()">من الأول</button></div></header>
 <div class="wrap">
 <h1>Find It, Fix It, Learn It</h1>
 <p class="sub">اختبار بيعلّمك · الأسبوع الأول · Friends سيزون 1</p>
@@ -99,7 +99,7 @@ const S=JSON.parse(localStorage.getItem('fiflw1c')||'{}');
 const save=()=>localStorage.setItem('fiflw1c',JSON.stringify(S));
 const RULES=['R1','R2','R3','R4','R5','R6','R7','R8','R9'];
 const ruleSel=id=>`<select id="${id}" data-k="${id}"><option value="">رقم القاعدة؟</option>${RULES.map(r=>`<option>${r}</option>`).join('')}</select>`;
-const MAX={A:14,B:30,C:20,D:12,E:10,F:5};
+const MAX={A:14,B:30,C:20,D:12,E:10,F:14};
 const sec=(L,t,p,h)=>`<div class="sec"><span class="num">${L}</span><h2>${t}</h2><span class="pts">${p}</span></div><p class="hint">${h}</p>`;
 let html='';
 
@@ -118,7 +118,7 @@ html+=sec('A','ترتيب الكلمات','14 درجة','الضغط على ال�
 A.forEach((s,i)=>{const w=s.split(' ');html+=`<div class="q" id="qA${i}"><span class="n">${i+1}</span><div class="tray" id="tA${i}"></div><div class="pool" id="pA${i}"></div><div class="mini"><button class="btn dark" onclick="clrA(${i})">مسح</button> <button class="btn dark" onclick="chkA(${i})">تأكيد</button> <button class="btn" onclick="revA(${i})">أظهر الحل</button></div><div class="fb" id="fA${i}"></div></div>`});
 
 /* ---- B ---- */
-const BS=[
+const BS0=[
  ['Last week I started watching Friends again from the first season.',null],
  ['In the first episode, Rachel arrives at Central Perk in a wedding dress.',null],
  ['Monica was cooking in her apartment when Rachel walked in and started to cry.',null],
@@ -135,7 +135,9 @@ const BS=[
  ["At the end of the first season, Ross's son was naming Ben.",['was named ben','was named'],'R3','مبني للمجهول: was + named'],
  ['Chandler wanted to take revenge from Joey for the joke.',['revenge on'],'R7','الصح revenge on'],
 ];
-html+=sec('B','إيجاد الغلطات','30 درجة','القصة فيها 15 جملة: 12 فيها غلطة و3 صح. للجملة الغلط: كتابة الكلمات الصح واختيار القاعدة. للجملة الصح: تعليم المربع.');
+const BS=[3,4,5,0,6,7,8,9,1,10,11,12,2,13,14].map(i=>BS0[i]);
+const RN={R1:'فعل واحد وزمن واحد',R2:'الماضي البسيط والمستمر',R3:'المبني للمجهول',R4:'التصريف التالت',R5:'الفعل العادي بعد did/didn\'t/Who',R6:'التطابق والجمع',R7:'حروف الجر',R8:'ضمير الأشياء it',R9:'كلمات شكلها قريب'};
+html+=sec('B','إيجاد الغلطات','30 درجة','القصة فيها 15 جملة: 12 فيها غلطة و3 صح. للجملة الغلط: كتابة الكلمات الصح واختيار القاعدة. <br><b>ملحوظة:</b> فيه جمل صح من الأول، وتعليم مربع "الجملة دي صح" للجمل الصح بس.');
 BS.forEach((b,i)=>{html+=`<div class="q" id="qB${i}"><span class="n">${i+1}</span><div class="sent">${b[0]}</div>
  <div class="row"><input type="text" id="B${i}c" data-k="B${i}c" placeholder="الكلمات الصح"><div style="flex:0 0 150px">${ruleSel('B'+i+'r')}</div></div>
  <label class="self"><input type="checkbox" id="B${i}ok" data-k="B${i}ok"> الجملة دي صح</label><div class="mini"><button class="btn dark chk" onclick="chk('B${i}')">تأكيد</button></div><div class="fb" id="fB${i}"></div></div>`});
@@ -187,13 +189,15 @@ const F=[
  ['___ the sofa?',['Who broke','Who did broke',"Who's broke"],0,'R5'],
  ['They ___ the last episode.',["didn't watched","didn't watch","don't watched"],1,'R5'],
  ['Phoebe tried to ___ Joey a new song.',['learn','teach'],1,'R9'],
+ ['Chandler ___ a joke when Monica came in.',['told','was telling','was told'],1,'R2'],
+ ['The letter ___ by Rachel last night.',['wrote','was writing','was written'],2,'R3'],
 ];
-html+=sec('F','تحدي أخير','5 درجات','من غير كارت القواعد: قفل الكارت أولا، ثم اختيار الإجابة الصح.');
+html+=sec('F','تحدي أخير','14 درجة (7 أسئلة × 2)','من غير كارت القواعد: قفل الكارت أولا، ثم اختيار الإجابة الصح.');
 html+=`<div class="mini"><button class="btn dark" onclick="document.getElementById('cardwrap').open=false;window.scrollTo({top:0,behavior:'smooth'})">قفل الكارت</button></div>`;
 F.forEach((f,i)=>{html+=`<div class="q" id="qF${i}"><span class="n">${i+1}</span><div class="sent">${f[0].replace('___','<b>_____</b>')}</div><div class="opts">${f[1].map((o,j)=>`<label><input type="radio" name="F${i}" value="${j}" data-k="F${i}"> ${o}</label>`).join('')}</div><div class="mini"><button class="btn dark chk" onclick="chk('F${i}')">تأكيد</button></div><div class="fb" id="fF${i}"></div></div>`});
 
 /* ---- scoreboard ---- */
-html+=sec('✓','النتيجة','91 درجة','');
+html+=sec('✓','النتيجة','100 درجة','');
 html+=`<table class="sum"><tr><th>الجزء</th><th>الدرجة</th><th>القواعد اللي حصل فيها غلط</th></tr>${'ABCDEF'.split('').map(l=>`<tr><td>${l}</td><td id="sum${l}">0 / ${MAX[l]}</td><td id="miss${l}"></td></tr>`).join('')}</table><div class="final" id="final"></div><p style="margin-top:18px"><button class="btn dark" onclick="exportReport()">تصدير التقرير (ملف نصي)</button></p>`;
 $('#app').innerHTML=html;
 
@@ -231,6 +235,7 @@ function grade(){
   if(!S['cB'+i]){mark('qB'+i,null);f.innerHTML='';return}
   if(!c&&!r&&!okb){mark('qB'+i,null);f.innerHTML='<span class="inc">الإجابة ناقصة</span>';return}
   if(!b[1]){const g=okb&&!c;if(g)sc.B+=2;mark('qB'+i,g);f.innerHTML=g?T(true)+'الجملة دي كانت صح من الأول':T(false)+'الجملة دي صح ولا تحتاج تغيير'; return}
+  if(okb){miss.B.push(b[2]);mark('qB'+i,false);f.innerHTML=T(false)+'غلط، الجملة فيها غلطة. راجع درس <b>'+b[2]+'</b> ('+RN[b[2]]+').';return}
   if(!c||!r){mark('qB'+i,null);f.innerHTML='<span class="inc">الإجابة ناقصة</span>';return}
   let p=0;const fx=!okb&&has(c,...b[1]);if(fx)p++;if(r===b[2])p++;else miss.B.push(b[2]);sc.B+=p;mark('qB'+i,p===2);
   f.innerHTML=T(p===2)+`الصح: <span class="a">${b[1][0]}</span> · قاعدة <b>${b[2]}</b> · ${b[3]}`});
@@ -256,11 +261,11 @@ function grade(){
  F.forEach((q,i)=>{const sel=S['F'+i],f=$('#fF'+i);
   if(!S['cF'+i]){mark('qF'+i,null);f.innerHTML='';return}
   if(sel===undefined){mark('qF'+i,null);f.innerHTML='<span class="inc">الإجابة ناقصة</span>';return}
-  const ok=+sel===q[2];if(ok)sc.F++;else miss.F.push(q[3]);mark('qF'+i,ok);
+  const ok=+sel===q[2];if(ok)sc.F+=2;else miss.F.push(q[3]);mark('qF'+i,ok);
   f.innerHTML=T(ok)+`الصح: <span class="a">${q[1][q[2]]}</span> · قاعدة <b>${q[3]}</b>`});
  let t=0;for(const L in sc){t+=sc[L];$('#sum'+L).textContent=sc[L]+' / '+MAX[L];$('#miss'+L).textContent=[...new Set(miss[L])].join(', ')||'-'}
  $('#total').textContent=t;
- $('#final').innerHTML=t>=76?`<b>${t} / 91</b>: المستوى جاهز لنصوص أطول والـ past perfect.`:t>=60?`<b>${t} / 91</b>: نفس المستوى الأسبوع الجاي، بنصوص جديدة.`:`<b>${t} / 91</b>: الأفضل تكملة نفس القواعد أسبوعين، مع البدء بالقواعد اللي في الجدول.`;
+ $('#final').innerHTML=t>=80?`<b>${t} / 100</b>: المستوى جاهز لنصوص أطول والـ past perfect.`:t>=60?`<b>${t} / 100</b>: نفس المستوى الأسبوع الجاي، بنصوص جديدة.`:`<b>${t} / 100</b>: الأفضل تكملة نفس القواعد أسبوعين، مع البدء بالقواعد اللي في الجدول.`;
  window.__sc=sc;
 }
 /* ---- persist + live events ---- */
@@ -283,9 +288,9 @@ function exportReport(){
  D.forEach((x,i)=>add('D'+i,'D',x[0],val('D'+i+'c')+' | rule '+(val('D'+i+'r')||'-'),{expected:x[1][0]+' | '+x[2]}));
  E.forEach((e,i)=>add('E'+i,'E',e[0].replace(/<[^>]+>/g,''),val('E'+i+'w')));
  F.forEach((f,i)=>add('F'+i,'F',f[0],S['F'+i]!==undefined?f[1][S['F'+i]]:'',{expected:f[1][f[2]]+' | '+f[3]}));
- const head=[`Exam report: Find It, Fix It, Learn It - Friends Week 1`,`Exported: ${stamp}`,`TOTAL: ${$('#total').textContent} / 91`,'Per part: '+Object.keys(sc).map(k=>`${k} ${sc[k]}/${MAX[k]}`).join(' | '),'Rules missed (checked items): '+Object.keys(sc).map(k=>$('#miss'+k).textContent).filter(x=>x&&x!='-').join(', '),'',
+ const head=[`Exam report: Find It, Fix It, Learn It - Friends Week 1`,`Exported: ${stamp}`,`TOTAL: ${$('#total').textContent} / 100`,'Per part: '+Object.keys(sc).map(k=>`${k} ${sc[k]}/${MAX[k]}`).join(' | '),'Rules missed (checked items): '+Object.keys(sc).map(k=>$('#miss'+k).textContent).filter(x=>x&&x!='-').join(', '),'',
   'Unchecked items count as 0. See JSON at the bottom.','','----------------------------------------',''];
- const txt='\ufeff'+head.join('\n')+L.join('\n')+'\n\n----------------------------------------\nJSON\n'+JSON.stringify({exported:stamp,total:+$('#total').textContent,max:91,parts:sc,questions:Q},null,1);
+ const txt='\ufeff'+head.join('\n')+L.join('\n')+'\n\n----------------------------------------\nJSON\n'+JSON.stringify({exported:stamp,total:+$('#total').textContent,max:100,parts:sc,questions:Q},null,1);
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=`exam-report-${stamp.replace(/[: ]/g,'-')}.txt`;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);window.__report=txt;
 }
 function resetAll(){if(confirm('مسح كل الإجابات؟')){localStorage.removeItem('fiflw1c');location.reload()}}
