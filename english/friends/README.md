@@ -4,4 +4,4 @@ Weekly intensive test replacing the Teen Wolf summaries. Content stays inside se
 
 | Week | Topics | Points | Open |
 |---|---|---|---|
-| 1 | past simple, past continuous, passive, 3rd form, word pairs | 85 | [interactive](week-1/index.html), [test PDF](week-1/Friends-Week1-Test.pdf), [answer key](week-1/Friends-Week1-Answer-Key.pdf) |
+| 1 | past simple, past continuous, passive, 3rd form, word pairs | 91 | [interactive](week-1/index.html), [test PDF](week-1/Friends-Week1-Test.pdf), [answer key](week-1/Friends-Week1-Answer-Key.pdf) |
