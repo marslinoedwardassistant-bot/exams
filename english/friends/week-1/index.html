@@ -5,10 +5,10 @@
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find It, Fix It, Learn It · Friends · Week 1</title>
 <style>
-:root{--ink:#f4ece0;--muted:#c9bcab;--dim:#9c8f7e;--bg:#1b1713;--s1:#26201a;--s2:#2f2820;--line:#42382e;--line2:#5a4d40;--bad:#f2917f;--good:#93d9a3;--btn:#2f8379;--teal:#7fd0c4;--amber:#e8b865;--lav:#b3a6e6;--sky:#87bfe6;--coral:#f0997f;--sage:#a6cf8f}
+:root{--ink:#fff6e8;--muted:#e0d3c0;--dim:#9c8f7e;--bg:#201a15;--s1:#2e251d;--s2:#382d23;--line:#42382e;--line2:#5a4d40;--bad:#ff9d8a;--good:#9ff0b2;--btn:#33998d;--teal:#86e3d4;--amber:#ffc864;--lav:#c3b4ff;--sky:#8fd0ff;--coral:#ff9f85;--sage:#b4e898}
 html{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 420px at 50% -140px,#2c2318 0,var(--bg) 72%) fixed,var(--bg);line-height:1.65}
+body{margin:0;font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 420px at 50% -140px,#3a2c1a 0,var(--bg) 72%) fixed,var(--bg);line-height:1.65}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px 90px}
 .ic{display:inline-block;width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .ic-check{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}.ic-book{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM5 16h13'/%3E%3C/svg%3E")}.ic-half{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v14M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/%3E%3C/svg%3E")}.ic-undo{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v6h6M4.6 10A8 8 0 1 1 6.2 17'/%3E%3C/svg%3E")}
@@ -138,12 +138,21 @@ select{margin-top:6px;direction:rtl;min-height:44px}
 .tog:has(input:disabled){opacity:.45;cursor:default}
 button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:default}
 /* scoreboard */
-.sb{display:grid;gap:8px;margin-top:10px}
-.sbr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--s1);border:1px solid var(--line)}
-.sbl{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,#211b15);flex:none}
-.sbm{flex:1;min-width:0}.sbbar{height:8px;border-radius:99px;background:#382f26;overflow:hidden}.sbbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .5s ease}
-.sbx{font-size:12px;color:var(--dim);margin-top:4px;min-height:18px}.sbx::before{content:'راجع: ';color:var(--dim)}
-.sbv{direction:ltr;font-size:14px;white-space:nowrap}
+table.sum{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14px}
+.sum th{background:#3a2f23;color:#ffe6bd;font-weight:700;font-size:12.5px;padding:10px 8px;text-align:center}
+.sum th:first-child,.sum td.pn{text-align:right}
+.sum td{padding:10px 8px;border-top:1px solid #3a3027;vertical-align:middle}
+.sum tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.sum td.nm{text-align:center;direction:ltr;font-weight:800;font-size:15px;white-space:nowrap}
+.sum td.mx{color:var(--dim);font-weight:500}
+.sum tbody td.nm:nth-child(2){color:var(--acc)}
+.sum td.pn{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center}
+.sbl{grid-row:1/3;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#1b1713;background:var(--acc)}
+.pnm{font-weight:600;font-size:13.5px;line-height:1.3}
+.sbbar{grid-column:2;height:6px;border-radius:99px;background:#382f26;overflow:hidden;margin-top:5px}.sbbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .5s ease}
+.sbx{grid-column:2;font-size:11.5px;color:var(--dim);min-height:16px}.sbx::before{content:'راجع: '}
+.sum tfoot td{background:#3a2f23;font-weight:800;border-top:1px solid var(--line2);color:#ffe6bd}
+@media(max-width:420px){.sum td,.sum th{padding:8px 5px}.sum td.nm{font-size:14px}}
 .final{margin-top:14px;padding:14px 16px;color:var(--ink);background:var(--s1);border:1px solid var(--line);border-inline-start:4px solid var(--amber);border-radius:16px;font-size:15px}
 .mini+.fb{margin-top:12px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -292,7 +301,7 @@ F.forEach((f,i)=>{html+=`<div class="q" id="qF${i}"><span class="n">${i+1}</span
 
 /* ---- scoreboard ---- */
 html+=sec('✓','النتيجة','100 درجة','');
-html+=`<div class="sb">${'ABCDEF'.split('').map(l=>`<div class="sbr" id="sbr${l}"><span class="sbl">${l}</span><div class="sbm"><div class="sbn">${({A:'ترتيب الكلمات',B:'إيجاد الغلطات',C:'اختيار الإجابة والقاعدة',D:'جمل قديمة',E:'كتابة',F:'تحدي أخير'})[l]}</div><div class="sbbar"><i id="bar${l}"></i></div><div class="sbx"><span id="miss${l}"></span></div></div><b class="sbv" id="sum${l}">0 / ${MAX[l]}</b></div>`).join('')}</div><div class="final" id="final"></div><button class="btn pri exp" onclick="exportReport()">تصدير التقرير (ملف نصي)</button>`;
+html+=`<table class="sum"><thead><tr><th>الجزء</th><th>الدرجة</th><th>من</th><th>اتحل</th></tr></thead><tbody>${'ABCDEF'.split('').map(l=>`<tr id="sbr${l}"><td class="pn"><span class="sbl">${l}</span><span class="pnm">${({A:'ترتيب الكلمات',B:'إيجاد الغلطات',C:'اختيار الإجابة والقاعدة',D:'جمل قديمة',E:'كتابة',F:'تحدي أخير'})[l]}</span><div class="sbbar"><i id="bar${l}"></i></div><div class="sbx"><span id="miss${l}"></span></div></td><td class="nm" id="sum${l}">0</td><td class="nm mx">${MAX[l]}</td><td class="nm" id="dn${l}">0</td></tr>`).join('')}</tbody><tfoot><tr><td>المجموع</td><td class="nm" id="sumT">0</td><td class="nm mx">100</td><td class="nm" id="dnT">0</td></tr></tfoot></table><div class="final" id="final"></div><button class="btn pri exp" onclick="exportReport()">تصدير التقرير (ملف نصي)</button>`;
 $('#app').innerHTML=html;
 (()=>{const app=$('#app');[...app.querySelectorAll(':scope>.sec')].forEach(h=>{const L=h.querySelector('.num').textContent.trim();if(!'ABCDEF'.includes(L)||L.length!=1)return;
  const part=document.createElement('div');part.className='part';part.id='part'+L;const body=document.createElement('div');body.className='pbody';
@@ -366,13 +375,13 @@ function grade(){
   else{mark('q'+id,false);if(e.rule)miss[L].push(e.rule);
    f.innerHTML=X0+(e.efb?'غلط. '+e.efb+(e.rule?'. راجع قاعدة '+rl(e.rule):''):(e.note||(L=='A'?'الترتيب غلط. جرّب تاني أو اضغط أظهر الحل.':'غلط. راجع قاعدة '+rl(e.rule)+' في كارت القواعد.')))+(e.note&&e.rule?' '+rl(e.rule):'')}
   sc[L]+=p;pts[id]=p}));
- let t=0;for(const L in sc){t+=sc[L];$('#sum'+L).textContent=sc[L]+' / '+MAX[L];$('#miss'+L).textContent=[...new Set(miss[L])].join(', ')||'-'}
+ let t=0;for(const L in sc){t+=sc[L];$('#sum'+L).textContent=sc[L];$('#miss'+L).textContent=[...new Set(miss[L])].join(', ')||'-'}
  $('#total').textContent=t;
  $('#final').innerHTML=t>=80?`<b>${t} / 100</b>: المستوى جاهز لنصوص أطول والـ past perfect.`:t>=60?`<b>${t} / 100</b>: نفس المستوى الأسبوع الجاي، بنصوص جديدة.`:`<b>${t} / 100</b>: الأفضل تكملة نفس القواعد أسبوعين، مع البدء بالقواعد اللي في الجدول.`;
  [['A',A],['B',BS],['C',C],['D',D],['E',E],['F',F]].forEach(([L,arr])=>arr.forEach((_,i)=>{const id=L+i,lk=rvd(id),q=$('#q'+id);q.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=lk);q.classList.toggle('locked',lk);if(L=='A')q.querySelectorAll('.chip').forEach(c=>c.classList.toggle('lock',lk))}));
  [['A',A],['B',BS],['C',C],['D',D],['E',E],['F',F]].forEach(([L,arr])=>{let d=0;arr.forEach((_,i)=>{const id=L+i;if(rvd(id)||chkd(id)||(L=='A'&&evalItem(id).right))d++});const pe=$('#prog'+L);if(pe)pe.textContent='اتحل '+d+' من '+arr.length});
- let dn=0;[['A',A],['B',BS],['C',C],['D',D],['E',E],['F',F]].forEach(([L,arr])=>{arr.forEach((_,i)=>{const id=L+i;if(rvd(id)||chkd(id)||(L=='A'&&evalItem(id).right))dn++});const bb=$('#bar'+L);if(bb)bb.style.width=Math.round(100*sc[L]/MAX[L])+'%'});
- const ov=$('#overall');if(ov)ov.textContent='اتحل '+dn+' من '+(A.length+BS.length+C.length+D.length+E.length+F.length);const ob=$('#obar');if(ob)ob.style.width=Math.round(100*dn/(A.length+BS.length+C.length+D.length+E.length+F.length))+'%';
+ let dn=0;[['A',A],['B',BS],['C',C],['D',D],['E',E],['F',F]].forEach(([L,arr])=>{let pd=0;arr.forEach((_,i)=>{const id=L+i;if(rvd(id)||chkd(id)||(L=='A'&&evalItem(id).right)){dn++;pd++}});{const de=$('#dn'+L);if(de)de.textContent=pd+' / '+arr.length}const bb=$('#bar'+L);if(bb)bb.style.width=Math.round(100*sc[L]/MAX[L])+'%'});
+ {const x=$('#dnT');if(x)x.textContent=dn+' / '+(A.length+BS.length+C.length+D.length+E.length+F.length);const y=$('#sumT');if(y)y.textContent=t}const ov=$('#overall');{const x=$('#dnT');if(x)x.textContent=dn+' / '+(A.length+BS.length+C.length+D.length+E.length+F.length);const y=$('#sumT');if(y)y.textContent=t}if(ov)ov.textContent='اتحل '+dn+' من '+(A.length+BS.length+C.length+D.length+E.length+F.length);const ob=$('#obar');if(ob)ob.style.width=Math.round(100*dn/(A.length+BS.length+C.length+D.length+E.length+F.length))+'%';
  const rf=$('#rf');if(rf)rf.style.strokeDashoffset=(119.38*(1-t/100)).toFixed(2);
  window.__sc=sc;window.__pts=pts;
 }
