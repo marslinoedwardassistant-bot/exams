@@ -68,7 +68,7 @@ select{margin-top:6px;direction:rtl}
 <div class="wrap">
 <h1>Find It, Fix It, Learn It</h1>
 <p class="sub">اختبار بيعلّمك · الأسبوع الأول · Friends سيزون 1</p>
-<p class="hint">الحل جزء جزء. بعد كل سؤال زرار تأكيد: مفيش تصحيح ولا إجابة بتظهر قبل الضغط عليه. كارت القواعد مفتوح أثناء الحل.</p>
+<p class="hint">الحل جزء جزء. بعد كل سؤال زرار تأكيد: مفيش تصحيح ولا إجابة بتظهر قبل الضغط عليه (ما عدا ترتيب الكلمات: الصح بيتعلّم لوحده). كارت القواعد مفتوح أثناء الحل.</p>
 
 <details class="cardwrap" id="cardwrap" open><summary>كارت القواعد · Rule card (الضغط للقفل)</summary>
 <div class="card">
@@ -114,7 +114,7 @@ const A=[
  'The letter was hidden for a long time.'
 ];
 const shuffle=(a,seed)=>{a=a.slice();let s=seed*9301+49297;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-html+=sec('A','ترتيب الكلمات','14 درجة','الضغط على الكلمات بالترتيب لتكوين الجملة. الضغط على كلمة في الخط المنقط لإرجاعها.');
+html+=sec('A','ترتيب الكلمات','14 درجة','الضغط على الكلمات بالترتيب لتكوين الجملة. الضغط على كلمة في الخط المنقط لإرجاعها. الترتيب الصح بيتعلّم لوحده، والغلط يحتاج زرار تأكيد، وبعد 3 محاولات غلط بتظهر الإجابة من غير درجة.');
 A.forEach((s,i)=>{const w=s.split(' ');html+=`<div class="q" id="qA${i}"><span class="n">${i+1}</span><div class="tray" id="tA${i}"></div><div class="pool" id="pA${i}"></div><div class="mini"><button class="btn dark" onclick="clrA(${i})">مسح</button> <button class="btn dark" onclick="chkA(${i})">تأكيد</button></div><div class="fb" id="fA${i}"></div></div>`});
 
 /* ---- B ---- */
@@ -206,7 +206,7 @@ function renderA(i){
  $('#pA'+i).innerHTML=ORD[i].map(k=>`<span class="chip ${ch.includes(k)?'used':''}" onclick="pushA(${i},${k})">${AW[i][k]}</span>`).join('');
 }
 function chk(id){S['c'+id]=true;save();grade()}
-function chkA(i){if((S['A'+i]||[]).length<AW[i].length)return;S['Ac'+i]=true;save();grade()}
+function chkA(i){const ch=S['A'+i]||[];if(ch.length<AW[i].length||S['Ar'+i])return;const ok=norm(ch.map(k=>AW[i][k]).join(' '))===norm(A[i]);if(!ok){S['Aw'+i]=(S['Aw'+i]||0)+1;S['Ac'+i]=true;if(S['Aw'+i]>=3)S['Ar'+i]=true}save();grade()}
 function pushA(i,k){S['Ac'+i]=false;S['A'+i]=[...(S['A'+i]||[]),k];save();renderA(i);grade()}
 function popA(i,p){S['Ac'+i]=false;const a=[...(S['A'+i]||[])];a.splice(p,1);S['A'+i]=a;save();renderA(i);grade()}
 function clrA(i){S['Ac'+i]=false;S['A'+i]=[];save();renderA(i);grade()}
@@ -219,10 +219,12 @@ const T=(ok)=>ok?'<b style="color:var(--good)">✓ صح</b> ':'<b style="color:v
 function grade(){
  const sc={A:0,B:0,C:0,D:0,E:0,F:0},miss={A:[],B:[],C:[],D:[],E:[],F:[]};
  // A
- A.forEach((s,i)=>{const ch=S['A'+i]||[],n=AW[i].length;
-  if(ch.length<n||!S['Ac'+i]){mark('qA'+i,null);$('#fA'+i).innerHTML='';return}
-  const ok=norm(ch.map(k=>AW[i][k]).join(' '))===norm(s);if(ok)sc.A+=2;mark('qA'+i,ok);
-  $('#fA'+i).innerHTML=T(ok)+(ok?'':'الجملة الصح: <span class="a">'+s+'</span>')});
+ A.forEach((s,i)=>{const ch=S['A'+i]||[],n=AW[i].length,f=$('#fA'+i),rv=S['Ar'+i];
+  const ok=ch.length===n&&norm(ch.map(k=>AW[i][k]).join(' '))===norm(s);
+  if(rv){mark('qA'+i,false);f.innerHTML=T(false)+'اتكشفت الإجابة (من غير درجة): <span class="a">'+s+'</span>';return}
+  if(ok){sc.A+=2;mark('qA'+i,true);f.innerHTML=T(true);return}
+  if(ch.length===n&&S['Ac'+i]){mark('qA'+i,false);f.innerHTML=T(false)+'غلط. المحاولة '+(S['Aw'+i]||0)+' من 3.';return}
+  mark('qA'+i,null);f.innerHTML=''});
  // B
  BS.forEach((b,i)=>{const c=val('B'+i+'c').trim(),r=val('B'+i+'r'),okb=document.getElementById('B'+i+'ok').checked,f=$('#fB'+i);
   if(!S['cB'+i]){mark('qB'+i,null);f.innerHTML='';return}
