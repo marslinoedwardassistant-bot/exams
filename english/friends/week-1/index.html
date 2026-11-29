@@ -194,7 +194,7 @@ F.forEach((f,i)=>{html+=`<div class="q" id="qF${i}"><span class="n">${i+1}</span
 
 /* ---- scoreboard ---- */
 html+=sec('✓','النتيجة','91 درجة','');
-html+=`<table class="sum"><tr><th>الجزء</th><th>الدرجة</th><th>القواعد اللي حصل فيها غلط</th></tr>${'ABCDEF'.split('').map(l=>`<tr><td>${l}</td><td id="sum${l}">0 / ${MAX[l]}</td><td id="miss${l}"></td></tr>`).join('')}</table><div class="final" id="final"></div>`;
+html+=`<table class="sum"><tr><th>الجزء</th><th>الدرجة</th><th>القواعد اللي حصل فيها غلط</th></tr>${'ABCDEF'.split('').map(l=>`<tr><td>${l}</td><td id="sum${l}">0 / ${MAX[l]}</td><td id="miss${l}"></td></tr>`).join('')}</table><div class="final" id="final"></div><p style="margin-top:18px"><button class="btn dark" onclick="exportReport()">تصدير التقرير (ملف نصي)</button></p>`;
 $('#app').innerHTML=html;
 
 /* ---- A widgets ---- */
@@ -205,8 +205,8 @@ function renderA(i){
  $('#tA'+i).innerHTML=ch.map((k,p)=>`<span class="chip" onclick="popA(${i},${p})">${AW[i][k]}</span>`).join('');
  $('#pA'+i).innerHTML=ORD[i].map(k=>`<span class="chip ${ch.includes(k)?'used':''}" onclick="pushA(${i},${k})">${AW[i][k]}</span>`).join('');
 }
-function chk(id){S['c'+id]=true;save();grade()}
-function chkA(i){const ch=S['A'+i]||[];if(ch.length<AW[i].length||S['Ar'+i])return;S['Ac'+i]=true;save();grade()}
+function chk(id){S['n'+id]=(S['n'+id]||0)+1;S['c'+id]=true;save();grade()}
+function chkA(i){const ch=S['A'+i]||[];if(ch.length<AW[i].length||S['Ar'+i])return;S['n'+'A'+i]=(S['n'+'A'+i]||0)+1;S['Ac'+i]=true;save();grade()}
 function revA(i){S['Ar'+i]=true;save();grade()}
 function pushA(i,k){S['Ac'+i]=false;S['A'+i]=[...(S['A'+i]||[]),k];save();renderA(i);grade()}
 function popA(i,p){S['Ac'+i]=false;const a=[...(S['A'+i]||[])];a.splice(p,1);S['A'+i]=a;save();renderA(i);grade()}
@@ -270,6 +270,24 @@ document.querySelectorAll('[data-k]').forEach(el=>{
  else if(el.type==='checkbox'){if(S[k])el.checked=true;el.addEventListener('change',()=>{unck();S[k]=el.checked;save();grade()})}
  else{if(S[k]!==undefined)el.value=S[k];let tm;const h=()=>{unck();S[k]=el.value;save();grade()};el.addEventListener('change',h);el.addEventListener('input',()=>{unck();S[k]=el.value;save();grade()})}
 });
+function exportReport(){
+ grade();const sc=window.__sc,d=new Date(),pad=n=>String(n).padStart(2,'0');
+ const stamp=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+ const st=id=>{const e=$('#q'+id);return e.classList.contains('ok')?'RIGHT':e.classList.contains('no')?'WRONG':'NOT CHECKED'};
+ const L=[],Q=[];let tot=0;
+ const add=(id,part,text,ans,extra)=>{const rv=!!S['Ar'+id.slice(1)]&&part=='A';const r={id,part,question:text,answer:ans,checked:part=='A'?(st(id)!='NOT CHECKED'):!!S['c'+id],result:st(id),check_presses:S['n'+id]||0,revealed:rv,...extra};Q.push(r);
+  L.push(`${id}  [${r.result}]  checks: ${r.check_presses}${rv?'  SOLUTION REVEALED':''}`);L.push(`   Q: ${text}`);L.push(`   Answer: ${ans||'(empty)'}`)};
+ A.forEach((s,i)=>add('A'+i,'A',s,(S['A'+i]||[]).map(k=>AW[i][k]).join(' ')));
+ BS.forEach((b,i)=>add('B'+i,'B',b[0]+(b[1]?'':' (this sentence is correct)'),S['B'+i+'ok']?'marked as correct sentence'+(val('B'+i+'c')?' + text: '+val('B'+i+'c'):''):`${val('B'+i+'c')} | rule ${val('B'+i+'r')||'-'}`,{expected:b[1]?b[1][0]+' | '+b[2]:'correct as is'}));
+ C.forEach((c,i)=>add('C'+i,'C',c[0],(S['C'+i]!==undefined?c[1][S['C'+i]]:'')+' | rule '+(val('C'+i+'r')||'-'),{expected:c[1][c[2]]+' | '+c[3]}));
+ D.forEach((x,i)=>add('D'+i,'D',x[0],val('D'+i+'c')+' | rule '+(val('D'+i+'r')||'-'),{expected:x[1][0]+' | '+x[2]}));
+ E.forEach((e,i)=>add('E'+i,'E',e[0].replace(/<[^>]+>/g,''),val('E'+i+'w')));
+ F.forEach((f,i)=>add('F'+i,'F',f[0],S['F'+i]!==undefined?f[1][S['F'+i]]:'',{expected:f[1][f[2]]+' | '+f[3]}));
+ const head=[`Exam report: Find It, Fix It, Learn It - Friends Week 1`,`Exported: ${stamp}`,`TOTAL: ${$('#total').textContent} / 91`,'Per part: '+Object.keys(sc).map(k=>`${k} ${sc[k]}/${MAX[k]}`).join(' | '),'Rules missed (checked items): '+Object.keys(sc).map(k=>$('#miss'+k).textContent).filter(x=>x&&x!='-').join(', '),'',
+  'Unchecked items count as 0. See JSON at the bottom.','','----------------------------------------',''];
+ const txt='\ufeff'+head.join('\n')+L.join('\n')+'\n\n----------------------------------------\nJSON\n'+JSON.stringify({exported:stamp,total:+$('#total').textContent,max:91,parts:sc,questions:Q},null,1);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=`exam-report-${stamp.replace(/[: ]/g,'-')}.txt`;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);window.__report=txt;
+}
 function resetAll(){if(confirm('مسح كل الإجابات؟')){localStorage.removeItem('fiflw1c');location.reload()}}
 grade();
 </script>
